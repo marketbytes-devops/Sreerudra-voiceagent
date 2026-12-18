@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Draft: add voice
+    Draft --> Ready: library voice
+    Draft --> ConsentPending: samples uploaded
+    ConsentPending --> Verifying: consent signed
+    Verifying --> Ready: provider verified
+    Verifying --> ConsentPending: verification failed
+    Ready --> Tested: test call passed
+    Tested --> Active: management activates
+    Active --> Disabled: deactivate
+    Disabled --> Active: reactivate
+    Active --> Revoked: consent withdrawn
+    Disabled --> Revoked: consent withdrawn
+    Revoked --> [*]: deleted at provider

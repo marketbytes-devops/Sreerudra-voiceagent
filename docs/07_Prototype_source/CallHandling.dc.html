@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call handling</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 14px;border-bottom:1px solid #E5E7EB}
+td{padding:8px 14px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="routing" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Call handling · Alappuzha</h1>
+</div>
+<button type="button" onClick="{{ pause }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #C10007; cursor: pointer; background: {{ pauseBg }}; color: {{ pauseFg }}">{{ pauseLabel }}</button>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px; overflow-x: auto">
+<h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Inbound modes by time window</h2>
+<table>
+<tr><th>Window</th><th>Mode</th><th>Ring front desk</th><th>What happens</th></tr>
+<sc-for list="{{ windows }}" as="w" hint-placeholder-count="4">
+<tr><td>{{ w.name }}</td>
+<td><select aria-label="{{ w.name }}" value="{{ w.mode }}" onChange="{{ w.set }}" style="min-height: 44px; border: 1px solid #D1D5DC; border-radius: 12px"><option value="ai">AI first</option><option value="staff">Staff first, AI backup</option><option value="after">After hours only</option><option value="only">Staff only</option></select></td>
+<td>{{ w.ring }}</td><td style="color: #6A7282">{{ w.explain }}</td></tr>
+</sc-for>
+</table>
+</section>
+<section style="background: #EFF6FF; border: 1px solid #BEDBFF; border-radius: 12px; padding: 14px; color: #1447E6; font-size: 14px"><strong>A call arriving now (weekday morning):</strong> {{ preview }}</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px; overflow-x: auto">
+<h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Outbound calls</h2>
+<table>
+<tr><th>Call type</th><th>Who calls</th><th>Calling hours (patient time)</th><th>Attempts a day</th></tr>
+<tr><td>First contact</td><td><select aria-label="First contact caller" style="min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>AI</option><option>Staff</option><option>AI, then staff</option></select></td><td>9 am to 8 pm</td><td>2</td></tr>
+<tr><td>Follow-up</td><td><select aria-label="Follow-up caller" style="min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>AI, then staff</option><option>AI</option><option>Staff</option></select></td><td>9 am to 8 pm</td><td>2</td></tr>
+<tr><td>Reminder</td><td><select aria-label="Reminder caller" style="min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>AI</option><option>Staff</option></select></td><td>9 am to 8 pm</td><td>1</td></tr>
+<tr><td>Feedback</td><td><select aria-label="Feedback caller" style="min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>AI</option><option>Staff</option></select></td><td>9 am to 8 pm</td><td>1</td></tr>
+</table>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px">Front desk numbers<input value="[front desk number]" style="min-height: 44px; border: 1px solid #D1D5DC; border-radius: 12px; padding: 0 10px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Emergency escalation<input value="[duty contact]" style="min-height: 44px; border: 1px solid #D1D5DC; border-radius: 12px; padding: 0 10px"></label>
+<button type="button" onClick="{{ save }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">{{ saveLabel }}</button>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { modes: ['staff','ai','ai','ai'], paused: false, saved: false };
+renderVals() {
+const st = this.state;
+const names = ['Weekdays 9:00 to 17:00','Weekdays 17:00 to 24:00','Nights 00:00 to 9:00','Sundays and holidays'];
+const info = {
+ai: ['—','AI answers every call and transfers when needed.'],
+staff: ['20 seconds','Front desk rings first. Busy or unanswered calls go to AI.'],
+after: ['In working hours','Staff answer in working hours. AI answers outside them.'],
+only: ['Until answered','AI does not answer. It calls back missed calls.']
+};
+const windows = names.map((name, i) => {
+const mode = st.paused ? 'only' : st.modes[i];
+return { name, mode, ring: info[mode][0], explain: info[mode][1], set: (e) => { const m = st.modes.slice(); m[i] = e.target.value; this.setState({ modes: m, saved: false }); } };
+});
+const now = st.paused ? 'only' : st.modes[0];
+const pv = { ai: 'The AI receptionist answers.', staff: 'The front desk rings for 20 seconds, then the AI answers.', after: 'The front desk rings, because this is a working hour.', only: 'Only the front desk rings. A missed call is returned and logged.' };
+return {
+windows, preview: pv[now],
+pause: () => this.setState({ paused: !st.paused }),
+pauseLabel: st.paused ? 'AI is paused. Resume' : 'Pause AI for this branch',
+pauseBg: st.paused ? '#C10007' : '#FFFFFF',
+pauseFg: st.paused ? '#FFFFFF' : '#C10007',
+save: () => this.setState({ saved: true }),
+saveLabel: st.saved ? 'Saved. Applies from the next call' : 'Save changes'
+};
+}
+}
+</script>
+</body>
+</html>

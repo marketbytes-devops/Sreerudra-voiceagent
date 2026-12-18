@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home by role</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#6A7282;background:#F9FAFB;padding:10px 16px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 16px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="home" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" person="{{ person }}" designation="{{ designation }}" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px">
+<div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">{{ pageTitle }}</h1>
+<div style="font-size: 13px; color: #6A7282">{{ greeting }}</div>
+</div>
+<div role="group" aria-label="View as role" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; font-size: 12px; font-weight: 500; cursor: pointer; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ isMgmt }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<a href="Leads.dc.html" style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: block; padding: 20px; text-decoration: none; color: #1E2939">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF2FF; color: #4F39F6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></span><span style="font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #000000; color: #FFFFFF">View all</span></div>
+<div style="margin-top: 12px; font-size: 30px; font-weight: 500">38</div>
+<div style="font-size: 13px; color: #6A7282">New leads today</div>
+</a>
+<a href="Appointments.dc.html" style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: block; padding: 20px; text-decoration: none; color: #1E2939">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #ECFDF5; color: #009966"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span style="font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #000000; color: #FFFFFF">View all</span></div>
+<div style="margin-top: 12px; font-size: 30px; font-weight: 500">54</div>
+<div style="font-size: 13px; color: #6A7282">Appointments today</div>
+</a>
+<a href="Calls.dc.html" style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: block; padding: 20px; text-decoration: none; color: #1E2939">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #FAF5FF; color: #9810FA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span><span style="font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #000000; color: #FFFFFF">View all</span></div>
+<div style="margin-top: 12px; font-size: 30px; font-weight: 500">61%</div>
+<div style="font-size: 13px; color: #6A7282">Calls handled by AI</div>
+</a>
+<a href="Calls.dc.html" style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: block; padding: 20px; text-decoration: none; color: #1E2939">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EFF6FF; color: #155DFC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2M15 3l6 6M21 3l-6 6"/></svg></span><span style="font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #000000; color: #FFFFFF">View all</span></div>
+<div style="margin-top: 12px; font-size: 30px; font-weight: 500; color: #E7000B">2</div>
+<div style="font-size: 13px; color: #6A7282">Missed calls awaiting callback</div>
+</a>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="Leads.dc.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="font-size: 30px; font-weight: 600; color: #009966">0</span><span style="font-size: 12px; color: #6A7282; max-width: 130px; line-height: 1.4">Open leads with no next action</span></a>
+<a href="Tasks.dc.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="font-size: 30px; font-weight: 600; color: #F54900">7</span><span style="font-size: 12px; color: #6A7282">Overdue tasks</span></a>
+</div>
+<a href="Tasks.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500">Review overdue tasks</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); overflow: hidden">
+<h2 style="margin: 0; padding: 16px 20px; font-size: 16px; font-weight: 600">Lead funnel by branch, this month</h2>
+<div style="overflow-x: auto">
+<table>
+<tr><th>Branch</th><th>New</th><th>Reached</th><th>Booked</th><th>Visited</th><th>Lost with reason</th></tr>
+<tr><td style="font-weight: 500">Alappuzha (HQ)</td><td>412</td><td>368</td><td>142</td><td>96</td><td>88</td></tr>
+<tr><td style="font-weight: 500">Thiruvananthapuram</td><td>268</td><td>231</td><td>79</td><td>51</td><td>62</td></tr>
+<tr><td style="font-weight: 500">Kochi (opening soon)</td><td>23</td><td>21</td><td>—</td><td>—</td><td>1</td></tr>
+</table>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); padding: 16px 20px 20px">
+<h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Why leads were lost</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 130px">Unreachable</span><span style="height: 12px; width: 46%; background: #155DFC; border-radius: 999px"></span><span>54</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 130px">Cost</span><span style="height: 12px; width: 28%; background: #155DFC; border-radius: 999px"></span><span>33</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 130px">Postponed</span><span style="height: 12px; width: 24%; background: #155DFC; border-radius: 999px"></span><span>28</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 130px">Distance</span><span style="height: 12px; width: 15%; background: #155DFC; border-radius: 999px"></span><span>18</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 130px">Other</span><span style="height: 12px; width: 15%; background: #155DFC; border-radius: 999px"></span><span>18</span></div>
+</div>
+</section>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); padding: 16px">
+<h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Quick actions</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="Leads.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Lead inbox<span aria-hidden="true">→</span></a>
+<a href="Appointments.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Appointments<span aria-hidden="true">→</span></a>
+<a href="CallHandling.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Call handling<span aria-hidden="true">→</span></a>
+<a href="Reports.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Reports<span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">Escalations</h2>
+<a href="Feedback.dc.html" style="text-decoration: none; padding: 10px 12px; border-radius: 12px; background: #FEF2F2; border: 1px solid #FFE2E2; color: #C10007; font-size: 13px">Complaint, rating 2 · Alappuzha · 3 h left</a>
+<a href="Lead.dc.html" style="text-decoration: none; padding: 10px 12px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FEE685; color: #973C00; font-size: 13px">Hot lead idle for 2 h · Thiruvananthapuram</a>
+<a href="Calls.dc.html" style="text-decoration: none; padding: 10px 12px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FEE685; color: #973C00; font-size: 13px">Transfer not answered · Alappuzha</a>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); overflow: hidden">
+<h2 style="margin: 0; padding: 16px 16px 8px; font-size: 16px; font-weight: 600">Leads by source, this month</h2>
+<table>
+<tr><td>Social media</td><td>342</td></tr><tr><td>Inbound calls</td><td>196</td></tr><tr><td>Referral</td><td>94</td></tr><tr><td>Website and SEO</td><td>48</td></tr><tr><td>Walk-in and other</td><td>23</td></tr>
+</table>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBM }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); flex: 2 1 480px; min-width: 0; overflow: hidden">
+<h2 style="margin: 0; padding: 16px 20px; font-size: 16px; font-weight: 600">Alappuzha team today</h2>
+<div style="overflow-x: auto">
+<table>
+<tr><th>Staff</th><th>On duty</th><th>Open leads</th><th>Overdue</th><th>Done today</th></tr>
+<tr><td style="font-weight: 500">Front office 1</td><td>Yes</td><td>46</td><td style="color: #C10007; font-weight: 600">4</td><td>19</td></tr>
+<tr><td style="font-weight: 500">Front office 2</td><td>Yes</td><td>39</td><td>0</td><td>22</td></tr>
+<tr><td style="font-weight: 500">Front office 3</td><td>No</td><td>12</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); flex: 1 1 280px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">Quick actions</h2>
+<a href="Tasks.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Review overdue tasks<span aria-hidden="true">→</span></a>
+<a href="CallHandling.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Change call handling<span aria-hidden="true">→</span></a>
+<a href="Appointments.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35">Today's appointments<span aria-hidden="true">→</span></a>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFront }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); flex: 2 1 460px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Your next tasks</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<a href="Lead.dc.html" style="text-decoration: none; color: #1E2939; padding: 12px; border: 1px solid #FFE2E2; background: #FEF2F2; border-radius: 12px">Callback missed call · Anitha (sample) · overdue 6 min</a>
+<a href="Lead.dc.html" style="text-decoration: none; color: #1E2939; padding: 12px; border: 1px solid #E5E7EB; border-radius: 12px">First contact · Rahul (sample) · Instagram form · due 3 min</a>
+<a href="Tasks.dc.html" style="text-decoration: none; color: #1E2939; padding: 12px; border: 1px solid #E5E7EB; border-radius: 12px">Follow-up day 3 · Joseph (sample) · due 11:30</a>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); flex: 1 1 280px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Today's arrivals</h2>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">10:00 · Fathima (sample)<button type="button" onClick="{{ check1 }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-size: 13px; font-weight: 500; cursor: pointer">{{ check1Label }}</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">10:20 · Suresh (sample)<button type="button" onClick="{{ check2 }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-size: 13px; font-weight: 500; cursor: pointer">{{ check2Label }}</button></div>
+<a href="Inbox.dc.html">3 unread WhatsApp chats</a>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDoctor }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); overflow: hidden">
+<h2 style="margin: 0; padding: 16px 20px; font-size: 16px; font-weight: 600">My day · Doctor A (sample)</h2>
+<div style="overflow-x: auto">
+<table>
+<tr><th>Time</th><th>Patient</th><th>Type</th><th>Concern from call summary</th><th>Action</th></tr>
+<tr><td>10:00</td><td style="font-weight: 500">Fathima</td><td>OP</td><td>Knee pain for six months</td><td><a href="FollowUps.dc.html">Set review date</a></td></tr>
+<tr><td>11:30</td><td style="font-weight: 500">Mathew (Dubai)</td><td>Online</td><td>Follow-up, reports uploaded</td><td><a href="Online.dc.html">Join</a></td></tr>
+<tr><td>12:00</td><td style="font-weight: 500">Lakshmi</td><td>IP review</td><td>Admission enquiry, 2 reports</td><td><a href="Care.dc.html">Record suitability</a></td></tr>
+</table>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isMkt }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); overflow: hidden">
+<h2 style="margin: 0; padding: 16px 20px; font-size: 16px; font-weight: 600">Source quality, this month</h2>
+<div style="overflow-x: auto">
+<table>
+<tr><th>Source</th><th>Leads</th><th>Qualified</th><th>Booked</th><th>Visited</th></tr>
+<tr><td style="font-weight: 500">Social media</td><td>342</td><td>38%</td><td>17%</td><td>11%</td></tr>
+<tr><td style="font-weight: 500">Inbound calls</td><td>196</td><td>71%</td><td>44%</td><td>31%</td></tr>
+<tr><td style="font-weight: 500">Referral</td><td>94</td><td>77%</td><td>52%</td><td>41%</td></tr>
+<tr><td style="font-weight: 500">Website and SEO</td><td>48</td><td>60%</td><td>33%</td><td>22%</td></tr>
+</table>
+</div>
+<div style="padding: 16px 20px"><a href="Campaigns.dc.html" style="justify-content: space-between; align-items: center; min-height: 52px; padding: 6px 14px; border-radius: 12px; background: #000000; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.35; display: inline-flex; gap: 12px">Open campaigns and sources<span aria-hidden="true">→</span></a></div>
+</section>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1200}}'>
+class Component extends DCLogic {
+state = { role: 'mgmt', c1: false, c2: false };
+renderVals() {
+const list = [['mgmt','Management'],['bm','Branch manager'],['front','Front office'],['doctor','Doctor'],['mkt','Marketing']];
+const who = {
+mgmt: ['Management (sample)', 'Hospital management', 'Management dashboard'],
+bm: ['Branch Manager (sample)', 'Alappuzha (HQ)', 'Branch manager dashboard'],
+front: ['Front Office 1 (sample)', 'Alappuzha (HQ)', 'Front office dashboard'],
+doctor: ['Doctor A (sample)', 'Doctor', 'Doctor dashboard'],
+mkt: ['Marketing (sample)', 'Marketing team', 'Marketing dashboard']
+};
+const roles = list.map(([id, label]) => {
+const on = this.state.role === id;
+return { id, label, on, bg: on ? '#000000' : 'transparent', fg: on ? '#FFFFFF' : '#6A7282', pick: () => this.setState({ role: id }) };
+});
+const [person, designation, pageTitle] = who[this.state.role];
+const h = new Date().getHours();
+const part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+return {
+roles,
+person,
+designation,
+pageTitle,
+greeting: 'Good ' + part + ', ' + person.replace(' (sample)', '') + '. Here is what needs attention today.',
+isMgmt: this.state.role === 'mgmt',
+isBM: this.state.role === 'bm',
+isFront: this.state.role === 'front',
+isDoctor: this.state.role === 'doctor',
+isMkt: this.state.role === 'mkt',
+check1: () => this.setState({ c1: !this.state.c1 }),
+check2: () => this.setState({ c2: !this.state.c2 }),
+check1Label: this.state.c1 ? 'Checked in' : 'Check in',
+check2Label: this.state.c2 ? 'Checked in' : 'Check in'
+};
+}
+}
+</script>
+</body>
+</html>

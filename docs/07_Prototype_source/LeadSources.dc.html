@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead sources</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 14px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 14px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="sources" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Lead sources</h1>
+<div style="font-size: 13px; color: #6A7282">Every place a lead can come from, and the branch it belongs to.</div>
+</div>
+<button type="button" onClick="{{ addSource }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Add source</button></div>
+<sc-if value="{{ hasUnmapped }}" hint-placeholder-val="{{ true }}"><div role="alert" style="color: #973C00; background: #FFFBEB; padding: 10px; border-radius: 12px">{{ unmappedText }} Its leads go to the head office queue until it is mapped.</div></sc-if>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; overflow-x: auto">
+<table>
+<tr><th>Source</th><th>Type</th><th>Branch</th><th>Leads this month</th><th>Action</th></tr>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="9">
+<tr><td>{{ r.name }}</td><td>{{ r.type }}</td><td><span style="padding: 2px 8px; border-radius: 999px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.branch }}</span></td><td>{{ r.leads }}</td><td><button type="button" onClick="{{ r.open }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ r.action }}</button></td></tr>
+</sc-for>
+</table>
+</section>
+<div style="font-size: 13px; color: #4A5565">Sources appear here after the matching service is connected in Integrations. Phone tracking numbers and QR codes are created here and printed on ads.</div>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Map source to branch" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Map source to branch</h2>
+<button type="button" onClick="{{ closeSel }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<div style="font-weight: 600; font-size: 15px">{{ selName }}</div>
+<label style="display: flex; flex-direction: column; gap: 4px">Branch for leads from this source<select value="{{ selBranch }}" onChange="{{ setBranch }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option value="">Choose a branch</option><option value="Alappuzha">Alappuzha (HQ)</option><option value="Thiruvananthapuram">Thiruvananthapuram</option><option value="Kochi">Kochi (opening soon)</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Default language of the first message<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>Malayalam</option><option>English</option><option>Match the patient</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Owner of new leads<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>Branch front office queue</option><option>Branch manager</option><option>Head office queue</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">First WhatsApp template<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>New enquiry, Malayalam (approved)</option><option>New enquiry, English (approved)</option></select></label>
+<sc-if value="{{ kochi }}" hint-placeholder-val="{{ false }}"><div style="color: #973C00; background: #FFFBEB; padding: 10px; border-radius: 12px">Kochi is opening soon. Leads are collected, and booking opens on the opening date.</div></sc-if>
+<sc-if value="{{ needBranch }}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #C10007">Choose a branch first.</div></sc-if>
+<button type="button" onClick="{{ save }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Save mapping</button>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { sel: -1, over: {}, need: false, pending: '' };
+renderVals() {
+const st = this.state;
+const S = [["Instagram lead form: Joint care", "Meta lead form", "Thiruvananthapuram", 188], ["Facebook lead form: Knee pain", "Meta lead form", "Alappuzha", 154], ["Facebook lead form: Panchakarma Kochi", "Meta lead form", "", 21], ["Website contact form", "Website form", "Chosen by the patient on the form", 48], ["WhatsApp number [number]", "WhatsApp", "Alappuzha", 96], ["Tracking number [number], newspaper ad", "Phone tracking", "Alappuzha", 33], ["QR code, hospital brochure", "QR code", "Alappuzha", 12]];
+const branchOf = (i) => st.over[i] !== undefined ? st.over[i] : S[i][2];
+const rows = S.map((s, i) => { const b = branchOf(i); return { name: s[0], type: s[1], branch: b || 'Not mapped', bg: b ? '#ECFDF5' : '#FEF3C7', fg: b ? '#007A55' : '#973C00', leads: String(s[3]), action: b ? 'Edit' : 'Map', open: () => this.setState({ sel: i, pending: b || '', need: false }) }; });
+const unm = rows.filter((r) => r.branch === 'Not mapped').length;
+const cur = st.sel >= 0 ? S[st.sel] : null;
+return {
+rows, hasUnmapped: unm > 0, unmappedText: unm + (unm === 1 ? ' source has' : ' sources have') + ' no branch.',
+hasSel: !!cur, selName: cur ? cur[0] : '', selBranch: st.pending,
+setBranch: (e) => this.setState({ pending: e.target.value, need: false }),
+kochi: st.pending === 'Kochi', needBranch: st.need,
+save: () => st.pending ? this.setState({ over: { ...st.over, [st.sel]: st.pending }, sel: -1 }) : this.setState({ need: true }),
+closeSel: () => this.setState({ sel: -1 }),
+addSource: () => this.setState({ sel: 0, pending: S[0][2], need: false })
+};
+}
+}
+</script>
+</body>
+</html>

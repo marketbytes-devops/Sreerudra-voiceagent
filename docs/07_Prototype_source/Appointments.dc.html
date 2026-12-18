@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;table-layout:fixed}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 8px;border-bottom:1px solid #E5E7EB}
+td{padding:4px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="appts" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Appointments · Alappuzha · Friday 27 November</h1>
+<div style="font-size: 13px; color: #6A7282">Select a free slot to book, or a booking to check in, mark no-show or cancel.</div>
+</div>
+<a href="Doctors.dc.html" style="font-size: 13px">Doctor schedules and leave</a>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 8px; overflow-x: auto">
+<table>
+<tr><th style="width: 70px">Time</th><th>Doctor A (sample)</th><th>Doctor B (sample)</th><th>Doctor C · online</th></tr>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<tr><td>{{ r.time }}</td>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3">
+<td><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="width: 100%; min-height: 44px; border-radius: 12px; border: 2px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}; cursor: pointer; font-size: 12px; text-align: left; padding: 4px 8px">{{ c.label }}</button></td>
+</sc-for>
+</tr>
+</sc-for>
+</table>
+</section>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Slot actions" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Slot actions</h2>
+<button type="button" onClick="{{ closeSel }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<div style="font-weight: 600; font-size: 15px">{{ selTitle }}</div>
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+<button type="button" onClick="{{ a.run }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ a.label }}</button>
+</sc-for>
+<sc-if value="{{ noActions }}" hint-placeholder-val="{{ false }}"><div style="color: #6A7282">No booking actions while the doctor is on leave.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px"><span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #155DFC"></span>Confirmed</span><span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #E17100"></span>Held or awaiting payment</span><span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #009966"></span>Checked in</span><span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #E7000B"></span>No-show, recovery started</span></div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { sel: '', over: {} };
+renderVals() {
+const st = this.state;
+const base = {
+'09:40': [['Joseph','checked'],['',''],['','']],
+'10:00': [['Fathima','confirmed'],['Suresh','confirmed'],['Mathew (Dubai)','held']],
+'10:20': [['',''],['Meera','confirmed'],['','']],
+'10:40': [['Anil','noshow'],['',''],['Sara (London)','confirmed']],
+'11:00': [['',''],['',''],['','']],
+'11:20': [['Deepa','confirmed'],['','leave'],['','']],
+'11:40': [['',''],['','leave'],['','']]
+};
+const look = { confirmed: ['#DBEAFE','#1447E6','Confirmed'], held: ['#FEF3C7','#973C00','Held'], checked: ['#DCFCE7','#007A55','Checked in'], noshow: ['#FEE2E2','#C10007','No-show'], leave: ['#E5E7EB','#364153','On leave'], '': ['#FFFFFF','#6A7282','Free'] };
+let selected = null;
+const docs = ['Doctor A','Doctor B','Doctor C'];
+const rows = Object.keys(base).map((time) => ({ time, cells: base[time].map(([n, s0], i) => {
+const key = time + '|' + i;
+const o = st.over[key];
+const name = o ? o[0] : n;
+const status = o ? o[1] : s0;
+const on = st.sel === key;
+if (on) selected = { key, name, status, time, doc: docs[i] };
+const l = look[status];
+return { on, bg: l[0], fg: l[1], border: on ? '#155DFC' : '#E5E7EB', label: name ? name + ' · ' + l[2] : l[2], pick: () => this.setState({ sel: key }) };
+}) }));
+const set = (name, status) => () => this.setState({ over: { ...st.over, [selected.key]: [name, status] }, sel: '' });
+let actions = [];
+if (selected) {
+const s = selected.status;
+if (s === '') actions = [{ label: 'Hold for new booking', run: set('New patient','held') }];
+if (s === 'held') actions = [{ label: 'Confirm', run: set(selected.name,'confirmed') }, { label: 'Release hold', run: set('','') }];
+if (s === 'confirmed') actions = [{ label: 'Check in', run: set(selected.name,'checked') }, { label: 'Mark no-show', run: set(selected.name,'noshow') }, { label: 'Cancel with reason', run: set('','') }];
+if (s === 'checked') actions = [{ label: 'Undo check in', run: set(selected.name,'confirmed') }];
+if (s === 'noshow') actions = [{ label: 'Rebook', run: set(selected.name,'held') }];
+}
+return {
+rows, actions,
+hasSel: !!selected,
+noActions: actions.length === 0,
+closeSel: () => this.setState({ sel: '' }),
+selTitle: selected ? selected.time + ' · ' + selected.doc + ' · ' + (selected.name || (selected.status === 'leave' ? 'Doctor on leave' : 'Free slot')) : ''
+};
+}
+}
+</script>
+</body>
+</html>

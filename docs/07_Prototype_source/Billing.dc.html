@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan and billing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 14px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 14px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="billing" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Plan and billing</h1>
+<div style="font-size: 13px; color: #6A7282">Subscription, usage and invoices for this hospital.</div>
+</div>
+<button type="button" onClick="{{ change }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ changeLabel }}</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; flex: 1 1 260px; padding: 16px; font-size: 13px; display: flex; flex-direction: column; gap: 4px"><div style="color: #6A7282">Plan</div><strong style="font-size: 18px">[plan name]</strong><div>Monthly, [amount] plus GST</div><div style="color: #6A7282">Renews on [date]</div><span style="align-self: flex-start; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: #ECFDF5; color: #007A55">Active</span></section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; flex: 2 1 380px; padding: 16px; font-size: 13px; display: flex; flex-direction: column; gap: 12px">
+<strong>Usage this month</strong>
+<sc-for list="{{ meters }}" as="m" hint-placeholder-count="4">
+<div><div style="display: flex; justify-content: space-between"><span>{{ m.label }}</span><span>{{ m.value }}</span></div><div style="height: 10px; border-radius: 999px; background: #E5E7EB"><div style="height: 10px; border-radius: 999px; width: {{ m.w }}; background: {{ m.color }}"></div></div></div>
+</sc-for>
+<div style="color: #6A7282">At 80 percent of AI minutes the hospital admin is alerted. Beyond the plan limit, extra minutes are billed at [overage rate] per minute, or the AI hands calls to staff if the hospital prefers.</div>
+</section>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; overflow-x: auto">
+<table>
+<tr><th>Invoice</th><th>Period</th><th>Amount</th><th>GST</th><th>Status</th><th>File</th></tr>
+<sc-for list="{{ invoices }}" as="i" hint-placeholder-count="3">
+<tr><td>{{ i.no }}</td><td>{{ i.period }}</td><td>{{ i.amount }}</td><td>{{ i.gst }}</td><td>{{ i.status }}</td><td><button type="button" onClick="{{ i.get }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ i.label }}</button></td></tr>
+</sc-for>
+</table>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px; font-size: 13px; display: flex; flex-direction: column; gap: 6px"><strong>Payment method</strong><div>Razorpay subscription mandate (card or UPI AutoPay). If a payment fails, the hospital admin is told, the payment is retried 3 times over 5 days, and the account is only suspended after that. Recordings and data are kept when suspended.</div></section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { got: {}, asked: false };
+renderVals() {
+const st = this.state;
+const I = [["SR-2026-011", "Nov 2026", "[amount]", "[GST]", "Paid"], ["SR-2026-010", "Oct 2026", "[amount]", "[GST]", "Paid"], ["SR-2026-009", "Sep 2026", "[amount]", "[GST]", "Paid"]];
+return {
+meters: [{ label: 'AI call minutes', value: '1,840 of [plan limit]', w: '61%', color: '#155DFC' }, { label: 'WhatsApp messages', value: '6,210', w: '40%', color: '#155DFC' }, { label: 'Staff users', value: '18 of [plan limit]', w: '45%', color: '#155DFC' }, { label: 'Branches', value: '3 of [plan limit]', w: '100%', color: '#E17100' }],
+invoices: I.map(([no, period, amount, gst, status], i) => ({ no, period, amount, gst, status, label: st.got[i] ? 'Prepared (sample)' : 'Download PDF', get: () => this.setState({ got: { ...st.got, [i]: true } }) })),
+change: () => this.setState({ asked: true }), changeLabel: st.asked ? 'Request sent to MarketBytes' : 'Change plan'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+flowchart TD
+    A["Patient calls a branch or tracking number"] --> B["Telephony asks the platform how to route"]
+    B --> C{"Branch mode for this day and time"}
+    C -- "AI first" --> AI["AI receptionist answers"]
+    C -- "Staff first" --> S["Ring front desk"]
+    C -- "After hours only" --> H{"Working hours?"}
+    C -- "Staff only" --> T["Ring front desk"]
+    H -- Yes --> S
+    H -- No --> AI
+    S --> U{"Answered within ring time?"}
+    U -- Yes --> V["Staff handle call and record outcome"]
+    U -- "No or busy" --> AI
+    T --> W{"Answered?"}
+    W -- Yes --> V
+    W -- No --> X["Missed call: AI callback and 15-minute task"]
+    AI --> Y{"Needs a person?"}
+    Y -- No --> LOG["Save transcript, summary, outcome, next action"]
+    Y -- Yes --> Z{"Front desk available?"}
+    Z -- Yes --> V
+    Z -- No --> Z2["Take message and create urgent callback"]
+    V --> LOG
+    Z2 --> LOG
+    X --> LOG

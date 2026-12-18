@@ -1,0 +1,19 @@
+flowchart TD
+    A["Meta lead form, website, WhatsApp"] --> I["Lead ingestion"]
+    B["Inbound or missed call"] --> I
+    C["Walk-in, referral, Excel import"] --> I
+    I --> D{"Phone already known?"}
+    D -- Yes --> E["Add touch to existing contact"]
+    D -- No --> F["Create contact and lead"]
+    E --> G["Set branch, owner, next action, timer"]
+    F --> G
+    G --> H{"New digital lead with opt-in?"}
+    H -- No --> L["Task for front office"]
+    H -- Yes --> J["WhatsApp acknowledgement"]
+    J --> K{"Inside calling hours?"}
+    K -- No --> N["Queue for next calling window"]
+    K -- Yes --> M["Call within 5 minutes, AI or staff"]
+    N --> M
+    M --> O{"Connected?"}
+    O -- Yes --> P["Qualify and book"]
+    O -- No --> Q["Start follow-up cadence"]

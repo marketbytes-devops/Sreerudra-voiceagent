@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Cloning: sample and consent uploaded
+    [*] --> Ready: library voice added
+    Cloning --> Ready: voice created
+    Cloning --> Failed: poor audio or provider error
+    Cloning --> NeedsVerification: provider asks to verify
+    NeedsVerification --> Ready: verified
+    Failed --> [*]: upload again
+    Ready --> Active: set active for a branch
+    Active --> Ready: another voice activated
+    Active --> Revoked: consent withdrawn
+    Ready --> Revoked: consent withdrawn
+    Revoked --> [*]: deleted at provider

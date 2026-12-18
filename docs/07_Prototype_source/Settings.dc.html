@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Integrations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 14px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 14px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="settings" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Integrations</h1>
+<div style="font-size: 13px; color: #6A7282">Connect each service once. Status and last sync are checked automatically.</div>
+</div>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; overflow-x: auto">
+<table>
+<tr><th>Service</th><th>Status</th><th>Last sync</th><th>Action</th></tr>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="11">
+<tr><td>{{ r.name }}</td><td><span style="padding: 2px 8px; border-radius: 999px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.status }}</span></td><td>{{ r.sync }}</td><td><button type="button" onClick="{{ r.open }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ r.action }}</button></td></tr>
+</sc-for>
+</table>
+</section>
+<div style="font-size: 13px; color: #4A5565">Secrets can be entered but never read back. Status values here are sample data.</div>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Set up service" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Set up service</h2>
+<button type="button" onClick="{{ closeSel }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<div style="font-weight: 600; font-size: 15px">{{ selName }}</div>
+<div style="color: #4A5565; line-height: 1.5">{{ selHow }}</div>
+<sc-if value="{{ isConnected }}" hint-placeholder-val="{{ false }}"><div role="status" style="color: #007A55; background: #ECFDF5; padding: 10px; border-radius: 12px">{{ connectedText }}</div></sc-if>
+<sc-if value="{{ isMeta }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ connect }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">{{ connectLabel }}</button></sc-if>
+<sc-if value="{{ isKey }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ connect }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">{{ keyButton }}</button></sc-if>
+<sc-if value="{{ hasFields }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
+<label style="display: flex; flex-direction: column; gap: 4px">{{ f.label }}<input type="{{ f.type }}" placeholder="{{ f.ph }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+</sc-for>
+<button type="button" onClick="{{ connect }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">{{ saveLabel }}</button>
+</sc-if>
+<sc-if value="{{ isEmail }}" hint-placeholder-val="{{ false }}">
+<div style="font-weight: 600">DNS records to add</div>
+<sc-for list="{{ dns }}" as="d" hint-placeholder-count="3"><div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; word-break: break-all"><strong>{{ d.kind }}</strong> · {{ d.host }}<div style="color: #6A7282">{{ d.value }}</div></div></sc-for>
+</sc-if>
+<sc-if value="{{ hasWebhook }}" hint-placeholder-val="{{ true }}">
+<div style="font-weight: 600">Webhook address to set at the provider</div>
+<div style="border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 12px; padding: 10px; word-break: break-all">{{ webhookUrl }}</div>
+<button type="button" onClick="{{ copyHook }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ copyLabel }}</button>
+</sc-if>
+<div style="border-top: 1px solid #E5E7EB; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ test }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ testLabel }}</button>
+<sc-if value="{{ isConnected }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ disconnect }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #C10007; background: #FFFFFF; color: #C10007; cursor: pointer">Disconnect</button></sc-if>
+</div>
+<div style="color: #6A7282">Secrets are stored encrypted for this hospital only. They are never shown again after saving. Every change is written to the audit log.</div>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { sel: '', connected: {}, tested: {}, copied: false };
+renderVals() {
+const st = this.state;
+const S = [{"id": "exotel", "name": "Exotel telephony", "how": "Paste the keys from your Exotel dashboard. Add the phone numbers you bought. The webhook address below must be set in Exotel for call status.", "fields": [["Account SID", "from Exotel > API settings", 0], ["API key", "", 0], ["API token", "shown once, stored encrypted", 1], ["Subdomain", "for example api.exotel.com", 0], ["Phone numbers", "one per line, with branch", 0]], "webhook": "/hooks/exotel/status", "mode": "keys"}, {"id": "eleven", "name": "ElevenLabs voice", "how": "Use an API key created for this project only. Do not reuse any other key. The key stays on the server and is never shown again.", "fields": [["API key", "shown once, stored encrypted", 1]], "webhook": "", "mode": "keys"}, {"id": "wa", "name": "WhatsApp Business", "how": "Connect with Meta. A Meta window opens: log in, choose or create the WhatsApp Business account, verify the number, choose the display name. Templates are created in Automations and templates and need Meta approval.", "fields": [], "webhook": "/hooks/whatsapp", "mode": "meta", "connectLabel": "Connect with Meta", "result": "Connected: number +91 …, display name [hospital name], quality: green"}, {"id": "metaleads", "name": "Meta lead forms", "how": "Connect with Facebook and choose the Page that runs the lead ads. Then map each lead form to a branch in Lead sources. A form that is not mapped sends its leads to the head office queue.", "fields": [], "webhook": "/hooks/meta/leadgen", "mode": "meta", "connectLabel": "Connect with Facebook", "result": "Connected: Page [page name], 3 lead forms found. Map them in Lead sources."}, {"id": "web", "name": "Website enquiry form", "how": "Add the form snippet to the hospital website, or post enquiries to the address below with the key. The key is shown once. Rotate it if it leaks.", "fields": [], "webhook": "/hooks/web-form", "mode": "key", "result": "Key created. Copy it now: sr_live_•••• (shown once)"}, {"id": "email", "name": "Email sender", "how": "Choose the address that sends invites, summaries and reports. Add the three DNS records at the domain provider, then press Verify.", "fields": [["Sender domain", "for example hospital.com", 0], ["From address", "for example no-reply@hospital.com", 0]], "webhook": "", "mode": "email"}, {"id": "razorpay", "name": "Razorpay", "how": "Use Test mode first. Paste the Key ID and Key secret from the Razorpay dashboard, then add the webhook address and its secret there. Only the signed webhook marks a payment as paid.", "fields": [["Key ID", "", 0], ["Key secret", "shown once, stored encrypted", 1], ["Webhook secret", "shown once, stored encrypted", 1]], "webhook": "/hooks/razorpay", "mode": "keys"}, {"id": "paypal", "name": "PayPal", "how": "For patients abroad. Paste the Client ID and Secret from the PayPal developer dashboard, and add the webhook address.", "fields": [["Client ID", "", 0], ["Secret", "shown once, stored encrypted", 1]], "webhook": "/hooks/paypal", "mode": "keys"}, {"id": "video", "name": "Google Meet / Zoom", "how": "Connect the account that creates the meeting links for online consultations.", "fields": [], "webhook": "", "mode": "meta", "connectLabel": "Connect Zoom or Google", "result": "Connected: meeting links will be created per consultation."}, {"id": "hms", "name": "Hospital HMS", "how": "Enter the HMS address and key when the vendor shares API access. Until then use CSV exchange: upload a patient and attendance file each day.", "fields": [["HMS base address", "", 0], ["API key", "shown once, stored encrypted", 1]], "webhook": "", "mode": "keys"}];
+const base = {"exotel": ["Connected", "2 min ago"], "eleven": ["Connected", "1 min ago"], "wa": ["Template approval pending", "—"], "metaleads": ["Connected", "4 min ago"], "web": ["Connected", "8 min ago"], "email": ["Not connected", "—"], "razorpay": ["Test mode", "—"], "paypal": ["Not connected", "—"], "video": ["Not connected", "—"], "hms": ["Awaiting API access", "CSV fallback"]};
+const cur = S.find((x) => x.id === st.sel) || null;
+const on = (id) => !!st.connected[id] || (!st.connected.hasOwnProperty(id) && ['Connected'].indexOf(base[id][0]) > -1);
+const rows = S.map((x) => {
+const connected = on(x.id);
+const status = connected ? 'Connected' : base[x.id][0] === 'Connected' ? 'Not connected' : base[x.id][0];
+const good = status === 'Connected';
+const warn = !good && status !== 'Not connected';
+return { name: x.name, status, sync: connected ? (base[x.id][1] === '—' ? 'Just now' : base[x.id][1]) : '—', bg: good ? '#ECFDF5' : warn ? '#FFFBEB' : '#F3F4F6', fg: good ? '#007A55' : warn ? '#973C00' : '#364153', action: connected ? 'Manage' : 'Set up', open: () => this.setState({ sel: x.id, copied: false }) };
+});
+const hook = (cur && cur.webhook) ? 'https://[your-api-domain]' + cur.webhook : '';
+const isConn = cur ? on(cur.id) : false;
+const mode = cur ? cur.mode : '';
+return {
+rows, hasSel: !!cur,
+selName: cur ? cur.name : '', selHow: cur ? cur.how : '',
+isConnected: isConn, connectedText: cur ? (cur.result || 'Saved. Connection checked.') : '',
+isMeta: !!cur && mode === 'meta' && !isConn, connectLabel: cur && cur.connectLabel ? cur.connectLabel : '',
+isKey: !!cur && mode === 'key' && !isConn, keyButton: 'Create website key',
+hasFields: !!cur && cur.fields.length > 0 && !isConn,
+fields: cur ? cur.fields.map(([label, ph, secret]) => ({ label, ph, type: secret ? 'password' : 'text' })) : [],
+saveLabel: 'Save and check',
+isEmail: !!cur && mode === 'email',
+dns: [{ kind: 'SPF (TXT)', host: '[domain]', value: 'v=spf1 include:[mail-provider] ~all' }, { kind: 'DKIM (CNAME)', host: 's1._domainkey.[domain]', value: '[value from the mail provider]' }, { kind: 'DMARC (TXT)', host: '_dmarc.[domain]', value: 'v=DMARC1; p=none' }],
+hasWebhook: !!hook, webhookUrl: hook,
+copyHook: () => this.setState({ copied: true }), copyLabel: st.copied ? 'Copied' : 'Copy address',
+connect: () => cur && this.setState({ connected: { ...st.connected, [cur.id]: true } }),
+disconnect: () => cur && this.setState({ connected: { ...st.connected, [cur.id]: false } }),
+test: () => cur && this.setState({ tested: { ...st.tested, [cur.id]: true } }),
+testLabel: cur && st.tested[cur.id] ? (isConn ? 'Connection OK' : 'Connect first to test') : 'Test connection',
+closeSel: () => this.setState({ sel: '' })
+};
+}
+}
+</script>
+</body>
+</html>

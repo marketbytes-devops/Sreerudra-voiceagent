@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor P as Patient
+    participant A as AI or staff
+    participant API as Platform API
+    participant G as Razorpay or PayPal
+    participant M as Meet or Zoom
+    participant W as WhatsApp
+    P->>A: Wants an online consultation
+    A->>API: Hold slot, shown in patient time zone and IST
+    API->>G: Create payment link with expiry
+    API->>W: Send payment link
+    W-->>P: Payment link
+    alt Paid before expiry
+        P->>G: Pays
+        G->>API: Signed webhook, paid
+        API->>API: Verify signature, amount, currency
+        API->>M: Create meeting
+        API->>W: Receipt, meeting link, upload link
+        W-->>P: Confirmation
+        P->>API: Uploads reports
+    else Not paid
+        API->>W: Reminder before expiry
+        API->>API: Expire link and release slot
+        API->>API: Create follow-up task
+    end

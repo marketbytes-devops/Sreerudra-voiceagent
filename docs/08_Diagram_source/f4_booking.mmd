@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor P as Patient
+    participant T as Exotel
+    participant V as Voice agent
+    participant API as Platform API
+    participant DB as PostgreSQL
+    participant W as WhatsApp
+    P->>T: Calls branch number
+    T->>V: Streams call audio
+    V->>API: lookup_caller
+    API->>DB: Find contact and open lead
+    API-->>V: Name, language, history
+    V-->>P: Greets, discloses AI and recording
+    P->>V: Asks for an appointment
+    V->>API: get_available_slots
+    API->>DB: Schedule minus leave and bookings
+    API-->>V: Up to 3 slots
+    V-->>P: Offers slots
+    P->>V: Chooses one
+    V->>API: hold_slot
+    alt Slot still free
+        API->>DB: Insert held appointment
+        API-->>V: Hold id
+        V-->>P: Reads back doctor, date, time
+        P->>V: Confirms
+        V->>API: confirm_booking
+        API->>DB: Appointment confirmed, lead Booked
+        API->>W: Send confirmation and location
+    else Slot taken
+        API-->>V: Conflict with next free slots
+        V-->>P: Offers alternatives
+    end
+    V->>API: Post-call webhook with transcript
+    API->>DB: Save call and next action

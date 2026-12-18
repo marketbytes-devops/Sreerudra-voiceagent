@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="inbox" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">WhatsApp inbox</h1>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
+<section style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ chats }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="text-align: left; padding: 12px; border-radius: 12px; border: 2px solid {{ c.border }}; background: #FFFFFF; color: #1E2939; cursor: pointer; font-size: 13px"><strong>{{ c.name }}</strong><div style="color: #6A7282">{{ c.preview }}</div><div style="color: {{ c.tagColor }}; font-weight: 600">{{ c.tag }}</div></button>
+</sc-for>
+</section>
+<section style="flex: 3 1 420px; background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; display: flex; flex-direction: column; min-height: 620px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #E5E7EB">
+<div><strong>{{ name }}</strong><div style="font-size: 12px; color: #6A7282">{{ windowText }}</div></div>
+<button type="button" onClick="{{ takeover }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D1D5DC; cursor: pointer; background: {{ toBg }}; color: {{ toFg }}">{{ toLabel }}</button>
+</div>
+<div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #F9FAFB">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+<div style="align-self: {{ m.align }}; max-width: 70%; background: {{ m.bg }}; border-radius: 12px; padding: 10px 12px; font-size: 14px"><div>{{ m.text }}</div><div style="font-size: 11px; color: #6A7282; margin-top: 4px">{{ m.by }}</div></div>
+</sc-for>
+</div>
+<div style="padding: 12px 16px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ sendSlots }}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">Send free slots</button>
+<button type="button" onClick="{{ sendMap }}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">Send location</button>
+<button type="button" onClick="{{ sendPay }}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">Send payment link</button>
+</div>
+<div style="display: flex; gap: 8px">
+<input aria-label="Message" value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Type a reply" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #D1D5DC; border-radius: 12px">
+<button type="button" onClick="{{ send }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Send</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { sel: 0, human: {}, sent: {}, draft: '' };
+add(text) {
+const i = this.state.sel;
+const list = this.state.sent[i] || [];
+this.setState({ sent: { ...this.state.sent, [i]: [...list, text] }, human: { ...this.state.human, [i]: true }, draft: '' });
+}
+renderVals() {
+const st = this.state;
+const chats = [
+{ name: 'Rahul', preview: 'വെള്ളിയാഴ്ച 10 മണി മതി', tag: 'AI handling', tagColor: '#155DFC', windowText: 'Reply window open: 23 h left', msgs: [['in','എനിക്ക് നടുവേദനയ്ക്ക് ഡോക്ടറെ കാണണം'],['ai','തീർച്ചയായും. ഏത് ബ്രാഞ്ചാണ് സൗകര്യം?'],['in','തിരുവനന്തപുരം'],['ai','വെള്ളിയാഴ്ച രാവിലെ 10, 11 മണി ഒഴിവുണ്ട്.'],['in','വെള്ളിയാഴ്ച 10 മണി മതി']] },
+{ name: 'Mathew (Dubai)', preview: 'I have uploaded the reports', tag: 'Needs reply', tagColor: '#973C00', windowText: 'Reply window open: 5 h left', msgs: [['sys','Payment received. Your meeting link and upload link are below.'],['in','I have uploaded the reports']] },
+{ name: 'Joseph', preview: 'Template sent: follow-up day 3', tag: 'Waiting for patient', tagColor: '#6A7282', windowText: 'Window closed: only approved templates', msgs: [['sys','Hello Joseph, would you like us to arrange a consultation time?']] }
+];
+const sel = chats[st.sel];
+const who = { in: ['flex-start','#FFFFFF','Patient'], ai: ['flex-end','#DBEAFE','AI assistant'], sys: ['flex-end','#ECFDF5','Template'], me: ['flex-end','#D0FAE5','You'] };
+const msgs = sel.msgs.concat((st.sent[st.sel] || []).map((t) => ['me', t])).map(([k, text]) => ({ text, align: who[k][0], bg: who[k][1], by: who[k][2] }));
+const human = !!st.human[st.sel];
+return {
+chats: chats.map((c, i) => ({ ...c, on: st.sel === i, border: st.sel === i ? '#155DFC' : '#E5E7EB', pick: () => this.setState({ sel: i, draft: '' }) })),
+name: sel.name, windowText: sel.windowText, msgs,
+takeover: () => this.setState({ human: { ...st.human, [st.sel]: !human } }),
+toLabel: human ? 'Hand back to AI' : 'Take over from AI',
+toBg: human ? '#000000' : '#FFFFFF',
+toFg: human ? '#FFFFFF' : '#101828',
+draft: st.draft,
+setDraft: (e) => this.setState({ draft: e.target.value }),
+send: () => { if (st.draft.trim()) this.add(st.draft.trim()); },
+sendSlots: () => this.add('Free times: Friday 10:00, 11:20, 12:00. Reply with your choice.'),
+sendMap: () => this.add('Our branch location: [map link]'),
+sendPay: () => this.add('Pay securely to confirm your online consultation: [payment link]')
+};
+}
+}
+</script>
+</body>
+</html>

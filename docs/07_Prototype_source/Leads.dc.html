@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 10px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 10px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="leads" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Leads</h1>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{ toggleAdd }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Add lead</button>
+<button type="button" onClick="{{ toggleView }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ viewLabel }}</button>
+</div>
+</div>
+
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Add lead" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Add lead</h2>
+<button type="button" onClick="{{ toggleAdd }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<label style="display: flex; flex-direction: column; gap: 4px">Phone with country code<input value="{{ phone }}" onChange="{{ setPhone }}" placeholder="+91 …" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<sc-if value="{{ dup }}" hint-placeholder-val="{{ false }}">
+<div style="color: #973C00; background: #FFFBEB; padding: 10px; border-radius: 12px">This number already has an open lead. <a href="Lead.dc.html">Open it</a> instead of creating a duplicate.</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px">Name<input style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Source<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>Walk-in</option><option>Referral</option><option>Phone</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Concern<input style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="checkbox">Consent to contact</label>
+<button type="button" onClick="{{ toggleAdd }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Save</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; align-self: flex-start; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px" aria-label="Saved views">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; font-size: 12px; font-weight: 500; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; overflow-x: auto">
+<table>
+<tr><th>Name</th><th>Phone</th><th>Source</th><th>Branch</th><th>Stage</th><th>Priority</th><th>Owner</th><th>Next action</th><th>Due</th></tr>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="6">
+<tr>
+<td><a href="Lead.dc.html">{{ row.name }}</a></td><td>{{ row.phone }}</td><td>{{ row.source }}</td><td>{{ row.branch }}</td><td>{{ row.stage }}</td>
+<td><span style="padding: 2px 8px; border-radius: 999px; background: {{ row.pbg }}; color: {{ row.pfg }}">{{ row.priority }}</span></td>
+<td>{{ row.owner }}</td><td>{{ row.next }}</td><td style="color: {{ row.dueColor }}; font-weight: 600">{{ row.due }}</td>
+</tr>
+</sc-for>
+</table>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; text-align: center; color: #6A7282">No leads match this view.</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
+<sc-for list="{{ columns }}" as="col" hint-placeholder-count="5">
+<section style="flex: 1 1 0; min-width: 150px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px">{{ col.name }}</h2>
+<sc-for list="{{ col.cards }}" as="c" hint-placeholder-count="2">
+<a href="Lead.dc.html" style="text-decoration: none; color: #1E2939; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; font-size: 13px; display: block"><strong>{{ c.name }}</strong><div style="color: #6A7282">{{ c.source }}</div><div style="color: {{ c.dueColor }}">{{ c.next }} · {{ c.due }}</div></a>
+</sc-for>
+</section>
+</sc-for>
+</div>
+</sc-if>
+<div style="font-size: 12px; color: #4A5565">Every open lead must have an owner, a next action and a due time. Moving a lead to Lost asks for a reason.</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { board: false, tab: 'all', adding: false, phone: '' };
+renderVals() {
+const P = { Hot: ['#FEF2F2','#C10007'], Warm: ['#FFFBEB','#973C00'], Cold: ['#E5E7EB','#364153'] };
+const data = [
+['Anitha','+91 98••• ••012','Phone (missed)','Alappuzha','New','Hot','Front office 1','Call back','6 min late',true],
+['Rahul','+91 99••• ••340','Instagram form','Thiruvananthapuram','New','Warm','Front office 2','First call','in 3 min',false],
+['Mathew','+971 5••• ••221','Website','Alappuzha','Qualified','Hot','Front office 1','Send payment link','today 12:00',false],
+['Joseph','+91 94••• ••778','Facebook form','Alappuzha','Contacting','Warm','Front office 2','Day 3 call','today 11:30',false],
+['Lakshmi','+91 97••• ••905','Referral','Alappuzha','Follow-up','Hot','Front office 1','IP estimate','tomorrow',false],
+['Fathima','+91 96••• ••114','Tracking number call','Alappuzha','Booked','Warm','Front office 3','Same-day reminder','today 08:00',false],
+['Suresh','+91 90••• ••562','Walk-in','Thiruvananthapuram','Nurture','Cold','Front office 2','WhatsApp check-in','14 Dec',false]
+].map(([name,phone,source,branch,stage,priority,owner,next,due,late]) => ({ name,phone,source,branch,stage,priority,owner,next,due,late, pbg: P[priority][0], pfg: P[priority][1], dueColor: late ? '#E7000B' : '#1E2939' }));
+const filters = { all: () => true, mine: (r) => r.owner === 'Front office 1', new: (r) => r.stage === 'New', overdue: (r) => r.late, hot: (r) => r.priority === 'Hot' };
+const rows = data.filter(filters[this.state.tab]);
+const tabs = [['all','All open'],['mine','Mine'],['new','New'],['overdue','Overdue'],['hot','Hot']].map(([id,label]) => {
+const on = this.state.tab === id;
+return { label, on, bg: on ? '#000000' : 'transparent', fg: on ? '#FFFFFF' : '#6A7282', pick: () => this.setState({ tab: id }) };
+});
+const columns = ['New','Contacting','Qualified','Booked','Follow-up','Nurture'].map((name) => ({ name, cards: rows.filter((r) => r.stage === name) }));
+return {
+rows, tabs, columns,
+empty: rows.length === 0,
+isList: !this.state.board,
+isBoard: this.state.board,
+viewLabel: this.state.board ? 'List view' : 'Board view',
+toggleView: () => this.setState({ board: !this.state.board }),
+adding: this.state.adding,
+toggleAdd: () => this.setState({ adding: !this.state.adding, phone: '' }),
+phone: this.state.phone,
+setPhone: (e) => this.setState({ phone: e.target.value }),
+dup: this.state.phone.replace(/\D/g, '').length >= 10
+};
+}
+}
+</script>
+</body>
+</html>

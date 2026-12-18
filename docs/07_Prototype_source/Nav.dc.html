@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main menu" data-sr="nav" data-open="{{ openAttr }}" style="position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 960px; display: flex; flex-direction: column; background: #FFFFFF; color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif">
+<div style="height: 96px; flex: 0 0 96px; box-sizing: border-box; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div data-sr="logo-full" style="display: flex; flex-direction: column; align-items: center">
+<div style="font-size: 26px; font-weight: 700; color: #000000; line-height: 1.1">Sreerudra</div>
+<div style="font-size: 11px; font-weight: 500; color: #101828">AI Receptionist and Leads</div>
+</div>
+<div data-sr="logo-mini" title="Sreerudra" style="display: none; width: 48px; height: 48px; border-radius: 14px; background: #000000; color: #FFFFFF; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">SR</div>
+</div>
+<div style="flex: 1; display: flex; align-items: stretch">
+
+<div style="flex: 0 0 80px; background: #030712; padding: 24px 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<button type="button" data-sr="toggle" onClick="{{ toggle }}" aria-expanded="{{ openAttr }}" aria-label="{{ toggleLabel }}" style="display: none; width: 60px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #364153; background: transparent; color: #FFFFFF; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a href="Main.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.home.bg }}; color: {{ r.home.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.home.bar }}"></span></a>
+<a href="Leads.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.leads.bg }}; color: {{ r.leads.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 5a3 3 0 010 6M19 15c2 1 3 3 3 6"/></svg>Leads<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.leads.bar }}"></span></a>
+<a href="Appointments.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.visits.bg }}; color: {{ r.visits.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Visits<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.visits.bar }}"></span></a>
+<a href="Reports.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.reports.bg }}; color: {{ r.reports.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.reports.bar }}"></span></a>
+<a href="Receptionist.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.ai.bg }}; color: {{ r.ai.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>AI Desk<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.ai.bar }}"></span></a>
+<a href="Settings.dc.html" style="width: 60px; min-height: 56px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; position: relative; text-decoration: none; background: {{ r.admin.bg }}; color: {{ r.admin.fg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin<span style="position: absolute; left: -10px; top: 12px; width: 6px; height: 32px; border-radius: 0 6px 6px 0; background: {{ r.admin.bar }}"></span></a>
+</div>
+
+<div data-sr="panel" style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border-right: 1px solid #E5E7EB">
+<div style="padding: 24px 20px 16px">
+<div style="font-size: 20px; font-weight: 700; color: #101828; line-height: 1.2">{{ moduleTitle }}</div>
+<div style="font-size: 11px; font-weight: 700; color: #6A7282; text-transform: uppercase; letter-spacing: .05em">Workspace</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px">
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.home.bg }}; color: {{ s.home.fg }}; box-shadow: {{ s.home.bar }}">Dashboard</a>
+<a href="Tasks.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.tasks.bg }}; color: {{ s.tasks.fg }}; box-shadow: {{ s.tasks.bar }}">My tasks</a>
+</sc-if>
+<sc-if value="{{ is.leads }}" hint-placeholder-val="{{ false }}">
+<a href="Leads.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.leads.bg }}; color: {{ s.leads.fg }}; box-shadow: {{ s.leads.bar }}">Leads</a>
+<a href="Calls.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.calls.bg }}; color: {{ s.calls.fg }}; box-shadow: {{ s.calls.bar }}">Calls</a>
+<a href="Inbox.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.inbox.bg }}; color: {{ s.inbox.fg }}; box-shadow: {{ s.inbox.bar }}">WhatsApp inbox</a>
+</sc-if>
+<sc-if value="{{ is.visits }}" hint-placeholder-val="{{ false }}">
+<a href="Appointments.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.appts.bg }}; color: {{ s.appts.fg }}; box-shadow: {{ s.appts.bar }}">Appointments</a>
+<a href="Online.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.online.bg }}; color: {{ s.online.fg }}; box-shadow: {{ s.online.bar }}">Online and payments</a>
+<a href="Care.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.care.bg }}; color: {{ s.care.fg }}; box-shadow: {{ s.care.bar }}">IP admissions</a>
+<a href="FollowUps.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.follow.bg }}; color: {{ s.follow.fg }}; box-shadow: {{ s.follow.bar }}">Treatment follow-ups</a>
+<a href="Feedback.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.feedback.bg }}; color: {{ s.feedback.fg }}; box-shadow: {{ s.feedback.bar }}">Feedback</a>
+</sc-if>
+<sc-if value="{{ is.reports }}" hint-placeholder-val="{{ false }}">
+<a href="Reports.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.reports.bg }}; color: {{ s.reports.fg }}; box-shadow: {{ s.reports.bar }}">Funnel</a>
+<a href="ResponseTime.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.response.bg }}; color: {{ s.response.fg }}; box-shadow: {{ s.response.bar }}">Response time</a>
+<a href="LostReasons.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.lost.bg }}; color: {{ s.lost.fg }}; box-shadow: {{ s.lost.bar }}">Lost reasons</a>
+<a href="CallReports.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.callrep.bg }}; color: {{ s.callrep.fg }}; box-shadow: {{ s.callrep.bar }}">Calls and AI</a>
+<a href="DoctorLoad.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.load.bg }}; color: {{ s.load.fg }}; box-shadow: {{ s.load.bar }}">Doctor load</a>
+<a href="Campaigns.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.campaigns.bg }}; color: {{ s.campaigns.fg }}; box-shadow: {{ s.campaigns.bar }}">Campaigns and sources</a>
+</sc-if>
+<sc-if value="{{ is.ai }}" hint-placeholder-val="{{ false }}">
+<a href="Receptionist.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.agent.bg }}; color: {{ s.agent.fg }}; box-shadow: {{ s.agent.bar }}">Receptionist settings</a>
+<a href="Knowledge.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.kb.bg }}; color: {{ s.kb.fg }}; box-shadow: {{ s.kb.bar }}">Knowledge base</a>
+<a href="VoiceStudio.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.voice.bg }}; color: {{ s.voice.fg }}; box-shadow: {{ s.voice.bar }}">Voice Studio</a>
+<a href="CallHandling.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.routing.bg }}; color: {{ s.routing.fg }}; box-shadow: {{ s.routing.bar }}">Call handling</a>
+</sc-if>
+<sc-if value="{{ is.admin }}" hint-placeholder-val="{{ false }}">
+<a href="Settings.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.settings.bg }}; color: {{ s.settings.fg }}; box-shadow: {{ s.settings.bar }}">Integrations</a>
+<a href="LeadSources.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.sources.bg }}; color: {{ s.sources.fg }}; box-shadow: {{ s.sources.bar }}">Lead sources</a>
+<a href="Users.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.users.bg }}; color: {{ s.users.fg }}; box-shadow: {{ s.users.bar }}">Users and roles</a>
+<a href="Branches.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.branches.bg }}; color: {{ s.branches.fg }}; box-shadow: {{ s.branches.bar }}">Branches</a>
+<a href="Doctors.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.doctors.bg }}; color: {{ s.doctors.fg }}; box-shadow: {{ s.doctors.bar }}">Doctor schedules</a>
+<a href="Automations.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.automations.bg }}; color: {{ s.automations.fg }}; box-shadow: {{ s.automations.bar }}">Automations and templates</a>
+<a href="Notifications.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.notify.bg }}; color: {{ s.notify.fg }}; box-shadow: {{ s.notify.bar }}">Notifications</a>
+<a href="ProviderHealth.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.health.bg }}; color: {{ s.health.fg }}; box-shadow: {{ s.health.bar }}">Provider health</a>
+<a href="Billing.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.billing.bg }}; color: {{ s.billing.fg }}; box-shadow: {{ s.billing.bar }}">Plan and billing</a>
+<a href="Audit.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.audit.bg }}; color: {{ s.audit.fg }}; box-shadow: {{ s.audit.bar }}">Audit log</a>
+<a href="Onboarding.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.onboard.bg }}; color: {{ s.onboard.fg }}; box-shadow: {{ s.onboard.bar }}">Hospital onboarding</a>
+<a href="Platform.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.platform.bg }}; color: {{ s.platform.fg }}; box-shadow: {{ s.platform.bar }}">Platform (MarketBytes)</a>
+<a href="Patient.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; background: {{ s.patient.bg }}; color: {{ s.patient.fg }}; box-shadow: {{ s.patient.bar }}">Patient pages</a>
+</sc-if>
+</div>
+<div style="margin-top: auto; padding: 16px 20px; font-size: 11px; color: #6A7282">Prototype with sample data. No real patients, calls or payments.</div>
+</div>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":null,"default":"home"},"$preview":{"width":288,"height":960}}'>
+class Component extends DCLogic {
+state = { open: false };
+renderVals() {
+const a = this.props.active ?? 'home';
+const moduleOf = { home: 'home', tasks: 'home', leads: 'leads', calls: 'leads', inbox: 'leads', appts: 'visits', online: 'visits', care: 'visits', follow: 'visits', feedback: 'visits', reports: 'reports', response: 'reports', lost: 'reports', callrep: 'reports', load: 'reports', campaigns: 'reports', agent: 'ai', kb: 'ai', voice: 'ai', routing: 'ai', settings: 'admin', sources: 'admin', notify: 'admin', health: 'admin', billing: 'admin', onboard: 'admin', users: 'admin', branches: 'admin', doctors: 'admin', automations: 'admin', audit: 'admin', platform: 'admin', patient: 'admin' };
+const titles = { home: 'Home', leads: 'Leads', visits: 'Visits', reports: 'Reports', ai: 'AI Desk', admin: 'Admin' };
+const mod = moduleOf[a] || 'home';
+const r = {}; const is = {}; const s = {};
+Object.keys(titles).forEach((k) => {
+const on = k === mod;
+is[k] = on;
+r[k] = { bg: on ? '#155DFC' : 'transparent', fg: on ? '#FFFFFF' : '#D1D5DC', bar: on ? '#155DFC' : 'transparent' };
+});
+Object.keys(moduleOf).forEach((k) => {
+const on = k === a;
+s[k] = { bg: on ? '#EFF6FF' : 'transparent', fg: on ? '#1447E6' : '#4A5565', bar: on ? 'inset 4px 0 0 #155DFC' : 'none' };
+});
+const open = this.state.open;
+return {
+r, is, s, moduleTitle: titles[mod],
+openAttr: open ? 'true' : 'false',
+toggleLabel: open ? 'Close sub menu' : 'Open sub menu',
+toggle: () => this.setState({ open: !this.state.open })
+};
+}
+}
+</script>
+</body>
+</html>

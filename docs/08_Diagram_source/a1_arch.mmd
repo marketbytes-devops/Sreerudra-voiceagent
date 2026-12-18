@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph CH["Patient channels"]
+        PH["Phone"]
+        WA["WhatsApp"]
+        LF["Meta lead forms and website"]
+    end
+    subgraph VP["Voice and messaging providers"]
+        EXO["Exotel telephony"]
+        EL["ElevenLabs Agents: speech, LLM, voice"]
+        WAC["WhatsApp Cloud API"]
+    end
+    subgraph APP["Platform, AWS Mumbai"]
+        NX["Next.js web app"]
+        API["FastAPI application"]
+        WK["Workers and scheduler"]
+        PG[("PostgreSQL")]
+        RD[("Redis")]
+        S3[("Object storage")]
+    end
+    subgraph EXT["Business systems"]
+        PAY["Razorpay and PayPal"]
+        MEET["Google Meet and Zoom"]
+        HMS["Hospital HMS"]
+    end
+    PH <--> EXO
+    EXO <--> EL
+    EXO <-->|"routing, click to call"| API
+    EL <-->|"tools and webhooks"| API
+    WA <--> WAC
+    WAC <--> API
+    LF --> API
+    NX <-->|"REST and live updates"| API
+    API <--> PG
+    API <--> RD
+    API --> S3
+    RD <--> WK
+    WK <--> PG
+    API <--> PAY
+    API --> MEET
+    API <--> HMS

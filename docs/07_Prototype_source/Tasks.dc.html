@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My tasks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="tasks" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">My tasks</h1>
+<div style="font-size: 13px; color: #6A7282">{{ openCount }} open · {{ doneCount }} completed in this session</div>
+</div>
+</div>
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="5">
+<section style="background: #FFFFFF; border: 1px solid {{ t.border }}; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+<div>
+<div style="font-weight: 600">{{ t.type }} · <a href="Lead.dc.html">{{ t.name }}</a></div>
+<div style="font-size: 13px; color: #6A7282">{{ t.note }}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 600; color: {{ t.dueColor }}">{{ t.due }}</span>
+<a href="Lead.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #D1D5DC; border-radius: 12px; text-decoration: none; color: #101828; font-weight: 500">Call</a>
+<a href="Inbox.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #D1D5DC; border-radius: 12px; text-decoration: none; color: #101828; font-weight: 500">WhatsApp</a>
+<button type="button" onClick="{{ t.open }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Done</button>
+</div>
+</div>
+<sc-if value="{{ t.isOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Mark task done" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Mark task done</h2>
+<button type="button" onClick="{{ t.open }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<div style="font-weight: 600">{{ t.type }} · {{ t.name }}</div>
+<label style="display: flex; flex-direction: column; gap: 4px">Outcome (required)<select value="{{ outcome }}" onChange="{{ setOutcome }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option value="">Choose</option><option value="reached">Reached, interested</option><option value="no">No answer</option><option value="later">Asked to call later</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Next action (required)<select value="{{ nextVal }}" onChange="{{ setNext }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option value="">Choose</option><option value="call">Call again</option><option value="wa">Send WhatsApp</option><option value="visit">Await visit</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">When<input type="date" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<sc-if value="{{ missing }}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #C10007">Outcome and next action are required.</div></sc-if>
+<button type="button" onClick="{{ t.save }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Save</button>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-for>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; background: #ECFDF5; border-radius: 12px; color: #007A55">Queue cleared. Every lead has its next step.</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { open: '', done: {}, outcome: '', next: '', missing: false };
+renderVals() {
+const st = this.state;
+const all = [
+['a','Callback missed call','Anitha','Called 09:12. Knee pain enquiry.','Overdue 6 min','late'],
+['b','First contact','Rahul','Instagram form. Preferred language: Malayalam.','Due in 3 min','soon'],
+['c','Payment pending','Mathew','Online consult held. Link not yet paid.','Today 12:00',''],
+['d','Follow-up, day 3','Joseph','Not reached on day 0 and day 1.','Today 11:30',''],
+['e','Complaint','Suresh','Rating 2: waiting time at reception.','Within 3 hours','soon'],
+['f','Reschedule','Fathima','Doctor leave on Monday. Offer new slot.','Today 16:00','']
+];
+const tasks = all.filter(([id]) => !st.done[id]).map(([id,type,name,note,due,level]) => ({
+type, name, note, due,
+dueColor: level === 'late' ? '#E7000B' : level === 'soon' ? '#973C00' : '#1E2939',
+border: level === 'late' ? '#FFE2E2' : '#E5E7EB',
+isOpen: st.open === id,
+open: () => this.setState({ open: st.open === id ? '' : id, outcome: '', next: '', missing: false }),
+save: () => st.outcome && st.next ? this.setState({ done: { ...st.done, [id]: true }, open: '' }) : this.setState({ missing: true })
+}));
+return {
+tasks,
+openCount: tasks.length,
+doneCount: all.length - tasks.length,
+allDone: tasks.length === 0,
+outcome: st.outcome,
+nextVal: st.next,
+setOutcome: (e) => this.setState({ outcome: e.target.value, missing: false }),
+setNext: (e) => this.setState({ next: e.target.value, missing: false }),
+missing: st.missing
+};
+}
+}
+</script>
+</body>
+</html>

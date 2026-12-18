@@ -1,0 +1,20 @@
+flowchart TD
+    A["Appointment confirmed"] --> B["Day before: reminder with Confirm, Reschedule, Cancel"]
+    B --> C{"Patient reply"}
+    C -- Reschedule --> R["Offer new slots"]
+    R --> A
+    C -- Cancel --> X["Release slot, capture reason, follow-up task"]
+    C -- "Confirm or no reply" --> D["Same day: reminder"]
+    D --> E{"Checked in by end of day?"}
+    E -- Yes --> G["Next morning: feedback on WhatsApp"]
+    E -- No --> M["No-show: WhatsApp, then AI call"]
+    G --> H{"Reply within 24 hours?"}
+    H -- No --> J["AI feedback call"]
+    H -- Yes --> I["Save rating and comment"]
+    J --> I
+    I --> K{"Rating 1 or 2?"}
+    K -- Yes --> L["Complaint task for branch manager"]
+    K -- No --> N["Set treatment follow-up if advised"]
+    M --> O{"Rebooked?"}
+    O -- Yes --> A
+    O -- No --> Q["Record reason and run cadence"]

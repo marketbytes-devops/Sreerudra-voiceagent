@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice Studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="voice" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Voice Studio</h1>
+<div style="font-size: 13px; color: #6A7282">Upload a recording, it is cloned into a voice, then choose which voice answers calls at each branch. Names and files shown here are sample data.</div>
+</div>
+<button type="button" onClick="{{ toggleUpload }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">{{ uploadButton }}</button>
+</div>
+
+<section aria-label="Voice in use at each branch" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ branches }}" as="b" hint-placeholder-count="3">
+<div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 2px">
+<div style="color: #6A7282">{{ b.label }}</div>
+<strong style="font-size: 15px">{{ b.voice }}</strong>
+<div style="color: #007A55">{{ b.state }}</div>
+</div>
+</sc-for>
+</section>
+
+<sc-if value="{{ upload }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Upload a voice" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Upload a voice</h2>
+<button type="button" onClick="{{ toggleUpload }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 4px">Voice name<input type="text" value="{{ fName }}" onChange="{{ setName }}" placeholder="Reception voice 2" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Voice owner<input type="text" value="{{ fOwner }}" onChange="{{ setOwner }}" placeholder="Person whose voice this is" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Owner role and contact<input type="text" value="{{ fRole }}" onChange="{{ setRole }}" placeholder="Front office, phone number" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" onClick="{{ pickFile }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px dashed #99A1AF; background: #F9FAFB; color: #101828; font-weight: 500; cursor: pointer">{{ fileLabel }}</button>
+<span style="color: #6A7282">1 to 2 minutes, one speaker, quiet room, MP3 preferred. Avoid more than 3 minutes.</span>
+</div>
+<div style="background: #FFFBEB; color: #973C00; border-radius: 12px; padding: 10px">“I agree that the hospital may create an AI copy of my voice to answer and place its calls. I can withdraw this at any time.” (Draft wording, for legal review.)</div>
+<div><button type="button" onClick="{{ pickProof }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px dashed #99A1AF; background: #F9FAFB; color: #101828; font-weight: 500; cursor: pointer">{{ proofLabel }}</button></div>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{ fAgree }}" onChange="{{ toggleAgree }}">The voice owner has agreed, and the proof is attached</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" onClick="{{ clone }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Clone voice</button>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><span role="alert" style="color: #C10007">{{ error }}</span></sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<section aria-label="Voices" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ voices }}" as="v" hint-placeholder-count="4">
+<button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="text-align: left; padding: 12px; border-radius: 12px; border: 2px solid {{ v.border }}; background: #FFFFFF; color: #1E2939; cursor: pointer; font-size: 13px"><strong>{{ v.name }}</strong> <span style="padding: 2px 8px; border-radius: 999px; background: {{ v.sbg }}; color: {{ v.sfg }}">{{ v.badge }}</span><div style="color: #6A7282">{{ v.kind }} · {{ v.owner }}</div><div style="color: #6A7282">{{ v.use }}</div></button>
+</sc-for>
+</section>
+
+<section style="flex: 2 1 420px; background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">{{ sel.name }}</h2>
+<div style="color: #6A7282">{{ sel.detail }}</div>
+<div style="color: #6A7282">{{ sel.consent }}</div>
+
+<sc-if value="{{ isCloning }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px; background: #EFF6FF; color: #1447E6; border-radius: 12px">Cloning in progress. The voice can be used once it shows Ready.</div></sc-if>
+<sc-if value="{{ isVerify }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px; background: #FFFBEB; color: #973C00; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<div>The voice provider asked the owner to verify this voice. It cannot be made active until that is done.</div>
+<div><button type="button" onClick="{{ verify }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #973C00; background: #FFFFFF; color: #973C00; cursor: pointer">Mark verification done (demo)</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ canUse }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ talk }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #155DFC; color: #FFFFFF; cursor: pointer">{{ talkLabel }}</button>
+<button type="button" onClick="{{ preview }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">{{ previewLabel }}</button>
+<button type="button" onClick="{{ testCall }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">{{ testLabel }}</button>
+</div>
+<sc-if value="{{ talking }}" hint-placeholder-val="{{ false }}">
+<div style="background: #EFF6FF; border-radius: 12px; padding: 12px; color: #1447E6; display: flex; flex-direction: column; gap: 6px">
+<strong>Test conversation (simulated in this prototype)</strong>
+<div>AI: നമസ്കാരം, ശ്രീരുദ്ര ആയുർവേദ ആശുപത്രി. ഞാൻ AI അസിസ്റ്റന്റ് ആണ്. എങ്ങനെ സഹായിക്കാം?</div>
+<div>Caller (interrupting): എനിക്ക് മുട്ടുവേദനയുണ്ട്, ഡോക്ടറെ എപ്പോൾ കാണാം?</div>
+<div>AI: മുട്ടുവേദനയാണ്, അല്ലേ? താങ്കൾക്ക് ഏത് ബ്രാഞ്ചിൽ വരാനാണ് സൗകര്യം?</div>
+</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px">Preview text<textarea rows="2" style="border: 1px solid #D1D5DC; border-radius: 12px; padding: 8px">താങ്കളുടെ അപ്പോയിന്റ്മെന്റ് നാളെ രാവിലെ 10 മണിക്കാണ്.</textarea></label>
+<div style="border-top: 1px solid #E5E7EB; padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+<strong>Use this voice at</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<sc-for list="{{ targets }}" as="t" hint-placeholder-count="4">
+<label style="display: flex; gap: 6px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{ t.checked }}" onChange="{{ t.toggle }}">{{ t.label }}</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ activate }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Set active</button>
+<sc-if value="{{ canDisable }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ disable }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">Disable</button></sc-if>
+</div>
+<div style="color: #6A7282">Each branch has one active voice, used for incoming and outgoing calls in Malayalam and English.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px; background: #FFFBEB; color: #973C00; border-radius: 12px">{{ note }}</div></sc-if>
+
+<details>
+<summary style="cursor: pointer; min-height: 32px">Advanced voice settings</summary>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px">Stability {{ stabText }}<input type="range" min="0" max="100" value="{{ stab }}" onChange="{{ setStab }}"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Similarity {{ simText }}<input type="range" min="0" max="100" value="{{ sim }}" onChange="{{ setSim }}"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Speed {{ speedText }}<input type="range" min="70" max="120" value="{{ speed }}" onChange="{{ setSpeed }}"></label>
+</div>
+</details>
+
+<sc-if value="{{ canRevoke }}" hint-placeholder-val="{{ true }}"><div><button type="button" onClick="{{ revoke }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #C10007; background: #FFFFFF; color: #C10007; cursor: pointer">Revoke consent</button></div></sc-if>
+</section>
+</div>
+<div style="font-size: 12px; color: #4A5565">Cloned voices are kept in a separate voice-provider (ElevenLabs) account set up for this project.</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+const BRANCHES = [
+{ id: 'alp', label: 'Alappuzha (HQ)' },
+{ id: 'tvm', label: 'Thiruvananthapuram' },
+{ id: 'koc', label: 'Kochi (opening soon)' }
+];
+const EMPTY_FORM = { fName: '', fOwner: '', fRole: '', fFile: false, fProof: false, fAgree: false, error: '' };
+const NONE_TICKED = { alp: false, tvm: false, koc: false };
+
+class Component extends DCLogic {
+timers = [];
+state = {
+voices: [
+{ id: 'recep', name: 'Reception voice', kind: 'Cloned', owner: 'Front office staff (sample)', sample: 'reception-sample.mp3 · 1:40', status: 'ready' },
+{ id: 'doctor', name: 'Doctor greeting', kind: 'Cloned', owner: 'Doctor A (sample)', sample: 'doctor-sample.mp3 · 1:15', status: 'ready' },
+{ id: 'manager', name: 'Branch manager voice', kind: 'Cloned', owner: 'Branch manager (sample)', sample: 'manager-sample.mp3 · 1:05', status: 'verify' },
+{ id: 'lib', name: 'Default library voice', kind: 'Library', owner: 'Provider voice library', sample: '', status: 'ready' }
+],
+active: { alp: 'recep', tvm: 'doctor', koc: 'lib' },
+sel: 'recep',
+ticked: NONE_TICKED,
+upload: false,
+...EMPTY_FORM,
+talking: false, tested: false, played: false, note: '',
+stab: 90, sim: 85, speed: 100
+};
+
+componentWillUnmount() {
+this.timers.forEach(clearTimeout);
+}
+
+setStatus(id, status) {
+this.setState({ voices: this.state.voices.map((v) => (v.id === id ? { ...v, status } : v)) });
+}
+
+select(id) {
+this.setState({ sel: id, ticked: NONE_TICKED, talking: false, tested: false, played: false, note: '' });
+}
+
+submit() {
+const st = this.state;
+const missing = [];
+if (!st.fName.trim()) missing.push('voice name');
+if (!st.fOwner.trim()) missing.push('voice owner');
+if (!st.fRole.trim()) missing.push('role and contact');
+if (!st.fFile) missing.push('audio sample');
+if (!st.fProof) missing.push('consent proof');
+if (!st.fAgree) missing.push('consent tick');
+if (missing.length) return this.setState({ error: 'Still needed: ' + missing.join(', ') + '.' });
+const id = 'v' + (st.voices.length + 1);
+const voice = { id, name: st.fName.trim(), kind: 'Cloned', owner: st.fOwner.trim(), sample: 'new-sample.mp3 · 1:30', status: 'cloning' };
+this.setState({ voices: [...st.voices, voice], upload: false, ...EMPTY_FORM });
+this.select(id);
+this.timers.push(setTimeout(() => {
+this.setStatus(id, 'ready');
+if (this.state.sel === id) this.setState({ note: 'Voice is ready. Try it, then choose where to use it.' });
+}, 2500));
+}
+
+renderVals() {
+const st = this.state;
+const usedAt = (id) => BRANCHES.filter((b) => st.active[b.id] === id).map((b) => b.label);
+const looks = {
+cloning: ['Cloning…', '#EFF6FF', '#1447E6'],
+ready: ['Ready', '#E5E7EB', '#364153'],
+verify: ['Needs verification', '#FFFBEB', '#973C00'],
+revoked: ['Revoked', '#FEF2F2', '#C10007']
+};
+const voices = st.voices.map((v) => {
+const at = usedAt(v.id);
+const look = at.length ? ['Active', '#ECFDF5', '#007A55'] : looks[v.status];
+return { ...v, badge: look[0], sbg: look[1], sfg: look[2], on: st.sel === v.id,
+border: st.sel === v.id ? '#155DFC' : '#E5E7EB',
+use: at.length ? 'Active at: ' + at.join(', ') : 'Not in use',
+pick: () => this.select(v.id) };
+});
+const cur = st.voices.find((v) => v.id === st.sel);
+const isLib = cur.id === 'lib';
+const sel = {
+name: cur.name,
+detail: isLib ? 'Library voice from the provider.' : 'Owner: ' + cur.owner + ' · Sample: ' + cur.sample,
+consent: isLib ? 'Always kept as the fallback voice.' : cur.status === 'revoked' ? 'Consent withdrawn. This voice cannot be used again.' : 'Consent on file (sample record).'
+};
+const targets = BRANCHES.map((b) => ({
+label: b.label,
+checked: st.ticked[b.id],
+toggle: () => this.setState({ ticked: { ...this.state.ticked, [b.id]: !this.state.ticked[b.id] }, note: '' })
+}));
+const allTicked = BRANCHES.every((b) => st.ticked[b.id]);
+targets.push({
+label: 'All branches',
+checked: allTicked,
+toggle: () => this.setState({ ticked: { alp: !allTicked, tvm: !allTicked, koc: !allTicked }, note: '' })
+});
+const toDefault = () => {
+const next = { ...st.active };
+BRANCHES.forEach((b) => { if (next[b.id] === cur.id) next[b.id] = 'lib'; });
+return next;
+};
+return {
+voices, sel, targets,
+branches: BRANCHES.map((b) => ({
+label: b.label,
+voice: st.voices.find((v) => v.id === st.active[b.id]).name,
+state: b.id === 'koc' ? 'Ready for opening day' : 'Answering calls now'
+})),
+upload: st.upload,
+uploadButton: 'Upload voice',
+toggleUpload: () => this.setState({ upload: !st.upload, ...EMPTY_FORM }),
+fName: st.fName, fOwner: st.fOwner, fRole: st.fRole, fAgree: st.fAgree,
+setName: (e) => this.setState({ fName: e.target.value, error: '' }),
+setOwner: (e) => this.setState({ fOwner: e.target.value, error: '' }),
+setRole: (e) => this.setState({ fRole: e.target.value, error: '' }),
+pickFile: () => this.setState({ fFile: !st.fFile, error: '' }),
+fileLabel: st.fFile ? 'new-sample.mp3 · 1:30 (remove)' : 'Choose audio sample',
+pickProof: () => this.setState({ fProof: !st.fProof, error: '' }),
+proofLabel: st.fProof ? 'consent-form.pdf (remove)' : 'Attach signed form or recorded statement',
+toggleAgree: () => this.setState({ fAgree: !st.fAgree, error: '' }),
+clone: () => this.submit(),
+error: st.error, hasError: !!st.error,
+isCloning: cur.status === 'cloning',
+isVerify: cur.status === 'verify',
+verify: () => { this.setStatus(cur.id, 'ready'); this.setState({ note: 'Verified. The voice can now be made active.' }); },
+canUse: cur.status === 'ready',
+talking: st.talking,
+talk: () => this.setState({ talking: !st.talking }),
+talkLabel: st.talking ? 'End test conversation' : 'Talk to this voice',
+preview: () => this.setState({ played: !st.played }),
+previewLabel: st.played ? 'Playing preview (simulated)' : 'Play preview',
+testCall: () => this.setState({ tested: true }),
+testLabel: st.tested ? 'Test call placed (simulated)' : 'Place test call',
+activate: () => {
+const chosen = BRANCHES.filter((b) => st.ticked[b.id]);
+if (!chosen.length) return this.setState({ note: 'Tick at least one branch first.' });
+const next = { ...st.active };
+chosen.forEach((b) => { next[b.id] = cur.id; });
+this.setState({ active: next, ticked: NONE_TICKED, note: cur.name + ' answers at ' + chosen.map((b) => b.label).join(', ') + ' from the next call.' });
+},
+canDisable: !isLib && usedAt(cur.id).length > 0,
+disable: () => this.setState({ active: toDefault(), note: 'Disabled. Those branches use the default library voice from the next call.' }),
+canRevoke: !isLib && cur.status !== 'revoked',
+revoke: () => {
+this.setStatus(cur.id, 'revoked');
+this.setState({ active: toDefault(), talking: false, note: 'Consent withdrawn. The voice is disabled and deleted at the provider.' });
+},
+note: st.note, hasNote: !!st.note,
+stab: st.stab, sim: st.sim, speed: st.speed,
+stabText: (st.stab / 100).toFixed(2),
+simText: (st.sim / 100).toFixed(2),
+speedText: (st.speed / 100).toFixed(2),
+setStab: (e) => this.setState({ stab: Number(e.target.value) }),
+setSim: (e) => this.setState({ sim: Number(e.target.value) }),
+setSpeed: (e) => this.setState({ speed: Number(e.target.value) })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+flowchart TD
+    H["IP admission enquiry"] --> I["Patient uploads reports"]
+    I --> J["Doctor review"]
+    J --> K{"Suitable?"}
+    K -- No --> L["Advise another route, record reason"]
+    K -- Yes --> M["Share estimate"]
+    M --> N{"Date fixed?"}
+    N -- Yes --> O["Reminders, then mark admitted"]
+    N -- No --> P["Follow-up, then drop with reason"]

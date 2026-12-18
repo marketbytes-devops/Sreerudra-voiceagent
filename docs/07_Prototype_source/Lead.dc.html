@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead 360 and booking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="leads" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<a href="Leads.dc.html" style="font-size: 13px">Back to leads</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 16px">
+<div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 500; color: #1E2939; line-height: 1.3">Anitha (sample)</h1>
+<div style="font-size: 13px; color: #6A7282">+91 98••• ••012 · Malayalam · Alappuzha · Owner: Front office 1</div>
+<div style="display: flex; gap: 6px; margin-top: 8px; font-size: 12px"><span style="padding: 2px 10px; border-radius: 999px; background: #ECFDF5; color: #007A55">Stage: {{ stage }}</span><span style="padding: 2px 10px; border-radius: 999px; background: #FEF2F2; color: #C10007">Hot</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start">
+<button type="button" onClick="{{ call }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ callLabel }}</button>
+<a href="Inbox.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; text-decoration: none; color: #101828; font-weight: 500">WhatsApp</a>
+<button type="button" onClick="{{ openBook }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Book appointment</button>
+<button type="button" onClick="{{ openClose }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #C10007; background: #FFFFFF; color: #C10007; cursor: pointer">Close lead</button>
+</div>
+</div>
+
+<sc-if value="{{ booking }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Book appointment" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Book appointment</h2>
+<button type="button" onClick="{{ openBook }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<label style="display: flex; flex-direction: column; gap: 4px">Type<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>OP visit</option><option>Online consultation</option><option>IP review</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Doctor<select style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option>Doctor A (sample)</option><option>Doctor B (sample)</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Fee<input readonly value="[Fee from table]" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF; background: #F9FAFB"></label>
+<div style="color: #6A7282">Free slots, Friday 27 November</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; cursor: pointer; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.t }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ held }}" hint-placeholder-val="{{ false }}">
+<div style="color: #973C00; background: #FFFBEB; padding: 10px; border-radius: 12px">{{ slot }} held for you. Releases if not confirmed.</div>
+<button type="button" onClick="{{ confirm }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #000000; color: #FFFFFF; font-weight: 500; cursor: pointer">Confirm and send WhatsApp</button>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ closing }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(3,7,18,.4)">
+<div role="dialog" aria-modal="true" aria-label="Close lead" style="box-sizing: border-box; width: 440px; max-width: 100%; height: 100%; overflow-y: auto; background: #FFFFFF; color: #1E2939; text-align: left; box-shadow: -12px 0 32px rgba(3,7,18,.2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E7EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Close lead</h2>
+<button type="button" onClick="{{ openClose }}" aria-label="Close panel" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #101828; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; font-size: 13px">
+<label style="display: flex; flex-direction: column; gap: 4px">Reason (required)<select value="{{ reason }}" onChange="{{ setReason }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #D1D5DC; border-radius: 12px; background: #FFFFFF"><option value="">Choose a reason</option><option value="Unreachable">Unreachable</option><option value="Not interested">Not interested</option><option value="Cost">Cost</option><option value="Distance">Distance</option><option value="Other provider">Other provider</option><option value="Postponed">Postponed</option><option value="Timing">Timing</option></select></label>
+<sc-if value="{{ needReason }}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #C10007">Choose a reason first.</div></sc-if>
+<button type="button" onClick="{{ doClose }}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #C10007; color: #FFFFFF; font-weight: 500; cursor: pointer">Mark as lost</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<section style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 14px">Contact and patients</h2>
+<div>Anitha · self</div><div>Parent · same phone</div>
+<h2 style="margin: 8px 0 0; font-size: 14px">Sources</h2>
+<div>Missed call · today 09:12</div><div>Instagram form · 3 days ago</div>
+<h2 style="margin: 8px 0 0; font-size: 14px">Consent</h2>
+<div>Calls and WhatsApp: given</div>
+<button type="button" onClick="{{ optOut }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; cursor: pointer">{{ optLabel }}</button>
+</section>
+<section style="flex: 3 1 360px; background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-self: flex-start; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; font-size: 12px; font-weight: 500; cursor: pointer; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ timeline }}" as="e" hint-placeholder-count="5">
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong>{{ e.title }}</strong><span style="color: #6A7282">{{ e.time }}</span></div>
+<div style="margin-top: 4px">{{ e.body }}</div>
+</div>
+</sc-for>
+</section>
+<section style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFBEB; border: 1px solid #FEE685; border-radius: 12px; padding: 14px; color: #973C00; font-size: 13px"><strong>Next action (required)</strong><div style="margin-top: 4px">{{ nextAction }}</div></div>
+<div style="background: #EFF6FF; border: 1px solid #BEDBFF; border-radius: 12px; padding: 14px; color: #1447E6; font-size: 13px"><strong>AI summary</strong><div style="margin-top: 4px">Knee pain for about six months. Prefers mornings at Alappuzha. Asked about consultation fee and parking.</div></div>
+<a href="Calls.dc.html" style="font-size: 13px">Open call recording and transcript</a>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { booking: false, closing: false, slot: '', done: '', reason: '', needReason: false, lost: '', filter: 'all', calling: false, opted: false };
+renderVals() {
+const st = this.state;
+const slots = ['09:40','10:00','10:40','11:20','12:00'].map((t) => {
+const on = st.slot === t;
+return { t, on, bg: on ? '#000000' : '#FFFFFF', fg: on ? '#FFFFFF' : '#101828', pick: () => this.setState({ slot: t }) };
+});
+const events = [
+{ k: 'call', title: 'Missed inbound call', time: 'Today 09:12', body: 'Callback task created. Due in 15 minutes.' },
+{ k: 'message', title: 'WhatsApp sent', time: 'Today 09:12', body: 'ഞങ്ങൾ ഉടൻ തിരികെ വിളിക്കാം. (We will call you back shortly.)' },
+{ k: 'call', title: 'AI call, 3 min 10 s', time: 'Monday 17:05', body: 'Enquired about knee pain treatment. Asked to be called after salary date.' },
+{ k: 'note', title: 'Note by Front office 1', time: 'Monday 17:20', body: 'Family member may accompany. Needs ground floor access.' },
+{ k: 'message', title: 'Instagram form received', time: 'Monday 16:58', body: 'Auto-acknowledged on WhatsApp within a minute.' }
+];
+if (st.done) events.unshift({ k: 'appointment', title: 'Appointment confirmed', time: 'Just now', body: 'Friday 27 November, ' + st.done + ' with Doctor A. Confirmation sent on WhatsApp.' });
+if (st.lost) events.unshift({ k: 'note', title: 'Lead closed as lost', time: 'Just now', body: 'Reason: ' + st.lost });
+const filters = [['all','All'],['call','Calls'],['message','Messages'],['appointment','Appointments'],['note','Notes']].map(([id,label]) => {
+const on = st.filter === id;
+return { label, on, bg: on ? '#000000' : 'transparent', fg: on ? '#FFFFFF' : '#6A7282', pick: () => this.setState({ filter: id }) };
+});
+let stage = 'New', nextAction = 'Call back the missed call. Due now.';
+if (st.done) { stage = 'Booked'; nextAction = 'Send reminder the day before and on the day.'; }
+if (st.lost) { stage = 'Lost'; nextAction = 'None. Lead is closed.'; }
+return {
+slots, filters, stage, nextAction,
+timeline: events.filter((e) => st.filter === 'all' || e.k === st.filter),
+booking: st.booking, held: !!st.slot, slot: st.slot,
+openBook: () => this.setState({ booking: !st.booking, closing: false, slot: '' }),
+confirm: () => this.setState({ done: st.slot, booking: false, lost: '' }),
+closing: st.closing,
+openClose: () => this.setState({ closing: !st.closing, booking: false, needReason: false }),
+reason: st.reason,
+setReason: (e) => this.setState({ reason: e.target.value, needReason: false }),
+needReason: st.needReason,
+doClose: () => st.reason ? this.setState({ lost: st.reason, closing: false, done: '' }) : this.setState({ needReason: true }),
+call: () => this.setState({ calling: !st.calling }),
+callLabel: st.calling ? 'Calling your phone… end' : 'Call',
+optOut: () => this.setState({ opted: !st.opted }),
+optLabel: st.opted ? 'Opted out — automated contact blocked' : 'Record opt out'
+};
+}
+}
+</script>
+</body>
+</html>

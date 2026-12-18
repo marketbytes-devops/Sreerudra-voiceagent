@@ -1,0 +1,426 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T13:30:00Z"
+ },
+ "title": "Sreerudra AI Receptionist — Clickable Prototype",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 1200,
+   "title": "Home by role",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Leads.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 960,
+   "title": "Lead inbox",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lead.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 960,
+   "title": "Lead 360 and booking",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tasks.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 960,
+   "title": "My tasks",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Calls.dc.html": {
+   "x": 0,
+   "y": 1360,
+   "w": 1360,
+   "h": 960,
+   "title": "Calls",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Inbox.dc.html": {
+   "x": 1440,
+   "y": 1360,
+   "w": 1360,
+   "h": 960,
+   "title": "WhatsApp inbox",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Appointments.dc.html": {
+   "x": 2880,
+   "y": 1360,
+   "w": 1360,
+   "h": 960,
+   "title": "Appointments",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Online.dc.html": {
+   "x": 4320,
+   "y": 1360,
+   "w": 1360,
+   "h": 960,
+   "title": "Online consults and payments",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Care.dc.html": {
+   "x": 0,
+   "y": 2720,
+   "w": 1360,
+   "h": 960,
+   "title": "IP admissions",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Reports.dc.html": {
+   "x": 1440,
+   "y": 2720,
+   "w": 1360,
+   "h": 960,
+   "title": "Funnel report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "VoiceStudio.dc.html": {
+   "x": 0,
+   "y": 4080,
+   "w": 1360,
+   "h": 960,
+   "title": "Voice Studio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CallHandling.dc.html": {
+   "x": 1440,
+   "y": 4080,
+   "w": 1360,
+   "h": 960,
+   "title": "Call handling",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Receptionist.dc.html": {
+   "x": 2880,
+   "y": 4080,
+   "w": 1360,
+   "h": 960,
+   "title": "Receptionist settings",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 5440,
+   "w": 1360,
+   "h": 960,
+   "title": "Integrations",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Platform.dc.html": {
+   "x": 1440,
+   "y": 5440,
+   "w": 1360,
+   "h": 960,
+   "title": "Platform admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Patient.dc.html": {
+   "x": 2880,
+   "y": 5440,
+   "w": 1360,
+   "h": 960,
+   "title": "Patient pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Nav.dc.html": {
+   "x": -388,
+   "y": 0,
+   "w": 288,
+   "h": 960,
+   "title": "Shared menu",
+   "is_interactive": true
+  },
+  "Topbar.dc.html": {
+   "x": -1172,
+   "y": 1060,
+   "w": 1072,
+   "h": 75,
+   "title": "Shared top bar",
+   "is_interactive": true
+  },
+  "FollowUps.dc.html": {
+   "x": 2880,
+   "y": 2720,
+   "w": 1360,
+   "h": 960,
+   "title": "Treatment follow-ups",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Feedback.dc.html": {
+   "x": 4320,
+   "y": 2720,
+   "w": 1360,
+   "h": 960,
+   "title": "Feedback",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Knowledge.dc.html": {
+   "x": 4320,
+   "y": 4080,
+   "w": 1360,
+   "h": 960,
+   "title": "Knowledge base",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Users.dc.html": {
+   "x": 0,
+   "y": 6520,
+   "w": 1360,
+   "h": 960,
+   "title": "Users and roles",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Branches.dc.html": {
+   "x": 1440,
+   "y": 6520,
+   "w": 1360,
+   "h": 960,
+   "title": "Branches",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Doctors.dc.html": {
+   "x": 2880,
+   "y": 6520,
+   "w": 1360,
+   "h": 960,
+   "title": "Doctor schedules",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Automations.dc.html": {
+   "x": 4320,
+   "y": 6520,
+   "w": 1360,
+   "h": 960,
+   "title": "Automations and templates",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Audit.dc.html": {
+   "x": 5760,
+   "y": 6520,
+   "w": 1360,
+   "h": 960,
+   "title": "Audit log",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ResponseTime.dc.html": {
+   "x": 0,
+   "y": 7880,
+   "w": 1360,
+   "h": 960,
+   "title": "Response time report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LostReasons.dc.html": {
+   "x": 1440,
+   "y": 7880,
+   "w": 1360,
+   "h": 960,
+   "title": "Lost reasons report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CallReports.dc.html": {
+   "x": 2880,
+   "y": 7880,
+   "w": 1360,
+   "h": 960,
+   "title": "Calls and AI report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DoctorLoad.dc.html": {
+   "x": 4320,
+   "y": 7880,
+   "w": 1360,
+   "h": 960,
+   "title": "Doctor load report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Campaigns.dc.html": {
+   "x": 5760,
+   "y": 7880,
+   "w": 1360,
+   "h": 960,
+   "title": "Campaigns and sources",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LeadSources.dc.html": {
+   "x": 0,
+   "y": 9240,
+   "w": 1360,
+   "h": 960,
+   "title": "Lead sources",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 1440,
+   "y": 9240,
+   "w": 1360,
+   "h": 960,
+   "title": "Notifications",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProviderHealth.dc.html": {
+   "x": 2880,
+   "y": 9240,
+   "w": 1360,
+   "h": 960,
+   "title": "Provider health",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Billing.dc.html": {
+   "x": 4320,
+   "y": 9240,
+   "w": 1360,
+   "h": 960,
+   "title": "Plan and billing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Onboarding.dc.html": {
+   "x": 5760,
+   "y": 9240,
+   "w": 1360,
+   "h": 960,
+   "title": "Hospital onboarding",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Leads.dc.html",
+  "Lead.dc.html",
+  "Tasks.dc.html",
+  "Calls.dc.html",
+  "Inbox.dc.html",
+  "Appointments.dc.html",
+  "Online.dc.html",
+  "Care.dc.html",
+  "FollowUps.dc.html",
+  "Feedback.dc.html",
+  "Reports.dc.html",
+  "ResponseTime.dc.html",
+  "LostReasons.dc.html",
+  "CallReports.dc.html",
+  "DoctorLoad.dc.html",
+  "Campaigns.dc.html",
+  "VoiceStudio.dc.html",
+  "CallHandling.dc.html",
+  "Receptionist.dc.html",
+  "Knowledge.dc.html",
+  "Settings.dc.html",
+  "Users.dc.html",
+  "Branches.dc.html",
+  "Doctors.dc.html",
+  "Automations.dc.html",
+  "Audit.dc.html",
+  "Onboarding.dc.html",
+  "Billing.dc.html",
+  "ProviderHealth.dc.html",
+  "Notifications.dc.html",
+  "LeadSources.dc.html",
+  "Platform.dc.html",
+  "Patient.dc.html",
+  "Nav.dc.html",
+  "Topbar.dc.html"
+ ],
+ "notes": {
+  "t_daily": {
+   "x": 0,
+   "y": -260,
+   "text": "Daily work",
+   "kind": "title1",
+   "maxW": 5680
+  },
+  "t_comms": {
+   "x": 0,
+   "y": 1100,
+   "text": "Calls, chat and appointments",
+   "kind": "title1",
+   "maxW": 5680
+  },
+  "t_care": {
+   "x": 0,
+   "y": 2460,
+   "text": "Care and reporting",
+   "kind": "title1",
+   "maxW": 5680
+  },
+  "t_ai": {
+   "x": 0,
+   "y": 3820,
+   "text": "AI receptionist",
+   "kind": "title1",
+   "maxW": 5680
+  },
+  "t_admin": {
+   "x": 0,
+   "y": 5180,
+   "text": "Administration and patient pages",
+   "kind": "title1",
+   "maxW": 7120
+  },
+  "t_reports": {
+   "x": 0,
+   "y": 7620,
+   "text": "Report pages",
+   "kind": "title1",
+   "maxW": 7120
+  },
+  "t_setup": {
+   "x": 0,
+   "y": 8980,
+   "text": "Setup, health and onboarding",
+   "kind": "title1",
+   "maxW": 7120
+  }
+ },
+ "designSystems": []
+}

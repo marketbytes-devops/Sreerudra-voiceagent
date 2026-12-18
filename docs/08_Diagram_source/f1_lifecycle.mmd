@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> New
+    New --> Contacting: first attempt
+    New --> Lost: wrong number or spam
+    Contacting --> Qualified: connected
+    Contacting --> Lost: cadence ends
+    Qualified --> Booked: slot confirmed
+    Qualified --> Nurture: interested later
+    Qualified --> Lost: reason code
+    Booked --> Visited: attended
+    Booked --> Contacting: no-show or cancelled
+    Booked --> Lost: reason code
+    Visited --> FollowUp: review or IP advised
+    Visited --> Won: service complete
+    FollowUp --> Won
+    FollowUp --> Lost: reason code
+    Nurture --> Contacting: revisit date or reply
+    Won --> New: new enquiry
+    Lost --> New: new enquiry

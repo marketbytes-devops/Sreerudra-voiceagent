@@ -1,0 +1,8 @@
+flowchart TD
+    A["Doctor sets review date and instruction"] --> B["Reminder 3 days before"]
+    B --> C{"Review booked?"}
+    C -- Yes --> D["Normal appointment flow"]
+    C -- No --> E["Call on review date"]
+    E --> F{"Connected?"}
+    F -- Yes --> D
+    F -- No --> G["Cadence, then close with reason"]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1447E6}a:hover{color:#193CB8}
+button,select,input,textarea{font-family:Poppins,'Noto Sans Malayalam',system-ui,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6A7282;background:#F9FAFB;padding:10px 14px;border-bottom:1px solid #E5E7EB}
+td{padding:12px 14px;border-bottom:1px solid #F3F4F6}
+@media (max-width: 899px){
+[data-sr="menu"]{flex-basis:80px !important}
+[data-sr="logo-full"]{display:none !important}
+[data-sr="logo-mini"]{display:flex !important}
+[data-sr="toggle"]{display:flex !important}
+[data-sr="panel"]{display:none !important}
+[data-sr="nav"][data-open="true"] [data-sr="panel"]{display:flex !important;position:absolute;left:80px;top:0;bottom:0;width:208px;z-index:40;box-shadow:12px 0 24px rgba(3,7,18,.18)}
+[data-sr="topstats"]{display:none !important}
+}
+@media (max-width: 599px){
+[data-sr="main"]{padding:12px !important}
+[data-sr="topbar"]{margin:0 12px !important;padding:10px 12px !important}
+}
+</style>
+</helmet>
+<div data-sr="shell" style="display: flex; flex-wrap: nowrap; align-items: stretch; background: linear-gradient(135deg, #EFF6FF 0%, #E5E7EB 50%, #E0E7FF 100%); color: #1E2939; font-family: Poppins, 'Noto Sans Malayalam', system-ui, sans-serif; min-height: 960px">
+<div data-sr="menu" style="flex: 0 0 288px; min-width: 0; background: linear-gradient(to right, #030712 80px, #FFFFFF 80px); border-right: 1px solid #E5E7EB"><dc-import name="Nav" active="health" hint-size="100%,960px"></dc-import></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,75px"></dc-import>
+<main data-sr="main" style="min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #F3F4F6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); padding: 20px 24px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; color: #1E2939; line-height: 1.3">Provider health</h1>
+<div style="font-size: 13px; color: #6A7282">Connection problems found automatically. Fix them before patients notice.</div>
+</div>
+</div>
+<sc-if value="{{ hasProblems }}" hint-placeholder-val="{{ true }}"><div role="alert" style="color: #C10007; background: #FEF2F2; padding: 10px 14px; border-radius: 12px">{{ problemText }}</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="7">
+<section style="background: #FFFFFF; border: 1px solid #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 13px">
+<div style="min-width: 0; flex: 1 1 320px"><strong style="font-size: 14px">{{ c.name }}</strong> <span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.status }}</span><div style="margin-top: 4px; color: #4A5565">{{ c.text }}</div><div style="color: #6A7282">{{ c.checked }}</div></div>
+<button type="button" onClick="{{ c.act }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D1D5DC; background: #FFFFFF; color: #101828; font-weight: 500; cursor: pointer">{{ c.action }}</button>
+</section>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #4A5565">The system checks each service every 5 minutes and alerts the hospital admin and MarketBytes support. Status values are sample data.</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { fixed: {} };
+renderVals() {
+const st = this.state;
+const P = [["Exotel telephony", "OK", "Calls flowing. Last call 2 min ago.", "Re-check"], ["ElevenLabs voice", "OK", "1,840 minutes used this month.", "Re-check"], ["WhatsApp Business", "Problem", "Template \"payment link (en)\" was rejected by Meta: its category does not match its content (sample). Change the category or wording and resubmit in Automations and templates.", "Open templates"], ["Meta lead forms", "Warning", "Access expires in 6 days. Reconnect before then or leads stop arriving.", "Reconnect"], ["Razorpay", "OK", "Test mode. Webhook last received yesterday.", "Re-check"], ["Webhook queue", "Warning", "2 events retrying. Oldest waiting 4 minutes.", "Re-check"], ["Daily lead reconcile", "OK", "Last run 03:00. 0 missing leads found.", "Run now"]];
+const cards = P.map(([name, status0, text, action], i) => { const done = !!st.fixed[i]; const status = done ? 'OK' : status0; const good = status === 'OK'; const bad = status === 'Problem'; return { name, status, text: done ? 'Checked again. No problem found (sample).' : text, checked: done ? 'Checked just now' : 'Checked 3 minutes ago', bg: good ? '#ECFDF5' : bad ? '#FEE2E2' : '#FEF3C7', fg: good ? '#007A55' : bad ? '#C10007' : '#973C00', action: done ? 'Checked' : action, act: () => this.setState({ fixed: { ...st.fixed, [i]: true } }) }; });
+const n = cards.filter((c) => c.status !== 'OK').length;
+return { cards, hasProblems: n > 0, problemText: n + (n === 1 ? ' service needs attention.' : ' services need attention.') };
+}
+}
+</script>
+</body>
+</html>

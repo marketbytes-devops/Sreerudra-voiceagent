@@ -1,0 +1,15 @@
+gantt
+    title Delivery plan, assuming a start on 7 Dec 2026
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Build
+    S0 spikes and approvals      :s0, 2026-12-07, 14d
+    S1 foundation and voice agent :s1, after s0, 14d
+    S2 leads and booking         :s2, after s1, 14d
+    S3 WhatsApp and follow-up    :s3, after s2, 14d
+    S4 online consult and payment :s4, after s3, 14d
+    S5 Voice Studio, IP, reports :s5, after s4, 14d
+    S6 hardening and UAT         :s6, after s5, 14d
+    section Rollout
+    Pilot at Alappuzha           :p1, after s6, 14d
+    All branches live            :milestone, m1, after p1, 0d
